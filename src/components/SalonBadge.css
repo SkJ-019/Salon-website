@@ -1,0 +1,28 @@
+.badge {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.badge__ring,
+.badge__salon,
+.badge__text {
+  position: absolute;
+}
+
+.badge__text {
+  inset: 0;
+  overflow: visible;
+}
+
+.badge__salon {
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--color-head);
+  line-height: 1.445;
+}
+
+.badge__text text {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  fill: var(--color-head);
+}

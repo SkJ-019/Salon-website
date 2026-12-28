@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="67" height="41.6147" viewBox="0 0 67 41.6147" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="hearts">
+<g id="Vector">
+<use xlink:href="#stroke0_0_32" fill="#DEB3A4"/>
+<mask id="stroke1_0_32" maskUnits="userSpaceOnUse" x="0" y="0" width="47" height="37" fill="black">
+<rect fill="white" width="47" height="37"/>
+<use xlink:href="#stroke0_0_32"/>
+</mask>
+<path d="M35.25 2C27.65 2 23.375 7.41492 23.375 10.1214C23.375 7.41492 19.1 2 11.5 2C3.9 2 2 7.41492 2 10.1214C2 24.3337 23.375 34.4854 23.375 34.4854C23.375 34.4854 44.75 24.3337 44.75 10.1214C44.75 7.41492 42.85 2 35.25 2Z" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="black" mask="url(#stroke1_0_32)"/>
+</g>
+<g id="Vector_2">
+<use xlink:href="#stroke2_0_32" fill="white"/>
+<mask id="stroke3_0_32" maskUnits="userSpaceOnUse" x="35" y="16.2427" width="32" height="26" fill="black">
+<rect fill="white" x="35" y="16.2427" width="32" height="26"/>
+<use xlink:href="#stroke2_0_32"/>
+</mask>
+<path d="M58.7778 18.2427C53.8 18.2427 51 21.8051 51 23.5857C51 21.8051 48.2 18.2427 43.2222 18.2427C38.2444 18.2427 37 21.8051 37 23.5857C37 32.9359 51 39.6147 51 39.6147C51 39.6147 65 32.9359 65 23.5857C65 21.8051 63.7556 18.2427 58.7778 18.2427Z" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="black" mask="url(#stroke3_0_32)"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_32" d="M35.25 2C27.65 2 23.375 7.41492 23.375 10.1214C23.375 7.41492 19.1 2 11.5 2C3.9 2 2 7.41492 2 10.1214C2 24.3337 23.375 34.4854 23.375 34.4854C23.375 34.4854 44.75 24.3337 44.75 10.1214C44.75 7.41492 42.85 2 35.25 2Z"/>
+<path id="stroke2_0_32" d="M58.7778 18.2427C53.8 18.2427 51 21.8051 51 23.5857C51 21.8051 48.2 18.2427 43.2222 18.2427C38.2444 18.2427 37 21.8051 37 23.5857C37 32.9359 51 39.6147 51 39.6147C51 39.6147 65 32.9359 65 23.5857C65 21.8051 63.7556 18.2427 58.7778 18.2427Z"/>
+</defs>
+</svg>

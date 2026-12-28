@@ -1,0 +1,255 @@
+.nav {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 99px;
+  z-index: 5;
+}
+
+.nav__logo {
+  position: absolute;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.28em;
+}
+
+.nav__links {
+  position: absolute;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 70px;
+  white-space: nowrap;
+}
+
+.nav__link {
+  position: relative;
+  display: block;
+  font-weight: 700;
+  font-size: 18px;
+  transition: color 0.3s ease-out;
+}
+
+.nav__cta {
+  position: absolute;
+  width: 216px;
+  font-size: 16px;
+}
+
+.nav__line {
+  position: absolute;
+}
+
+/* ---------- Home: white nav over the hero photo ---------- */
+.nav--home .nav__logo {
+  left: 72px;
+  top: 38px;
+  color: #fff;
+}
+
+.nav--home .nav__links {
+  top: 42px;
+  left: calc(50% + 12px);
+}
+
+.nav--home .nav__link {
+  color: #fff;
+}
+
+.nav--home .nav__link:hover,
+.nav--home .nav__link.active {
+  color: var(--color-ma);
+}
+
+/* Sits on top of the nav line (line spans y 86–91) */
+.nav--home .nav__highlight {
+  position: absolute;
+  left: 50%;
+  top: 44px;
+  transform: translateX(calc(-50% - 14px));
+}
+
+.nav--home .nav__cta {
+  left: 1152px;
+  top: 16px;
+}
+
+.nav--home .nav__line {
+  left: 52px;
+  top: 86px;
+}
+
+/* ---------- Inner pages: dark nav on the light pink header ---------- */
+.nav--page .nav__logo {
+  left: 76px;
+  top: 46px;
+  color: #000;
+}
+
+.nav--page .nav__links {
+  top: 50px;
+  left: calc(50% + 16px);
+}
+
+.nav--page .nav__link {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+.nav--page .nav__link:hover,
+.nav--page .nav__link.active {
+  color: #000;
+}
+
+/* Active marker: same #F78C65 line as the design's "highlighted line",
+   115px wide or wider for long labels (Service Menu uses 140px) */
+.nav--page .nav__link.active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 44px;
+  width: max(115px, calc(100% + 25px));
+  height: 5px;
+  transform: translateX(-50%);
+  background: var(--color-accent);
+}
+
+.nav--page .nav__cta {
+  left: 1156px;
+  top: 24px;
+}
+
+.nav--page .nav__line {
+  left: 56px;
+  top: 94px;
+}
+
+/* ---------- Mobile menu ---------- */
+/* On desktop the wrapper adds no box, so links and button keep their absolute positions */
+.nav__menu {
+  display: contents;
+}
+
+.nav__toggle {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .nav {
+    height: 72px;
+  }
+
+  .nav--home {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+  }
+
+  .nav--page {
+    border-bottom: 2px solid #000;
+  }
+
+  .nav__line,
+  .nav__highlight {
+    display: none;
+  }
+
+  .nav--home .nav__logo,
+  .nav--page .nav__logo {
+    left: 20px;
+    top: 24px;
+    font-size: 17px;
+  }
+
+  .nav__toggle {
+    position: absolute;
+    right: 12px;
+    top: 14px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .nav__toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.25s, opacity 0.25s;
+  }
+
+  .nav--home .nav__toggle {
+    color: #fff;
+  }
+
+  .nav--page .nav__toggle {
+    color: #000;
+  }
+
+  .nav.is-open .nav__toggle span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .nav.is-open .nav__toggle span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav.is-open .nav__toggle span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .nav__menu {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    padding: 8px 20px 24px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+  }
+
+  .nav.is-open .nav__menu {
+    display: block;
+  }
+
+  .nav--home .nav__menu {
+    background: rgba(35, 10, 1, 0.94);
+  }
+
+  .nav--page .nav__menu {
+    background: var(--color-blush);
+  }
+
+  .nav--home .nav__links,
+  .nav--page .nav__links {
+    position: static;
+    transform: none;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .nav__link {
+    padding: 14px 0;
+    font-size: 18px;
+  }
+
+  .nav--page .nav__link.active::after {
+    left: 0;
+    top: auto;
+    bottom: 8px;
+    width: 32px;
+    height: 3px;
+    transform: none;
+  }
+
+  .nav--home .nav__cta,
+  .nav--page .nav__cta {
+    position: static;
+    width: 100%;
+    margin-top: 12px;
+  }
+}

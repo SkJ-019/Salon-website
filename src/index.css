@@ -1,0 +1,170 @@
+/* Design tokens from the Figma file */
+:root {
+  --color-ma: #fccab8; /* "ma" – primary pink */
+  --color-head: #230a01; /* "head" – dark brown text */
+  --color-accent: #f78c65;
+  --color-rose: #ecd0c7;
+  --color-cream: #f6ebe7;
+  --color-blush: #fde4db; /* inner-page header and panels */
+  --color-taupe: #deb3a4; /* booking: inactive steps, confirmation circle */
+  --color-rust: #b63e12;
+
+  --font-sans: 'Jost', system-ui, sans-serif;
+  --font-serif: 'Kiwi Maru', Georgia, serif;
+
+  --page-width: 1440px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-head);
+  background: #fff;
+  line-height: 1.445; /* Jost "normal" line height */
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: none;
+}
+
+.page {
+  overflow-x: hidden;
+  min-width: var(--page-width);
+}
+
+/* A 1440px-wide stage, centred, that every section lays out inside */
+.stage {
+  position: relative;
+  width: var(--page-width);
+  margin: 0 auto;
+  height: 100%;
+}
+
+.section-title {
+  font-weight: 700;
+  font-size: 42px;
+  color: var(--color-head);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 53px;
+  width: 251.39px;
+  border: 0;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 17px;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease-out,
+    color 0.3s ease-out,
+    transform 0.2s ease-out;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn--filled {
+  background: var(--color-ma);
+  color: var(--color-head);
+}
+
+.btn--filled:hover {
+  background: #fdd9cb;
+}
+
+.btn--outline-pink {
+  border: 2px solid var(--color-ma);
+  color: var(--color-ma);
+}
+
+.btn--outline-pink:hover {
+  background: rgba(252, 202, 184, 0.15);
+}
+
+.btn--outline-dark {
+  height: 52px;
+  border: 1px solid var(--color-head);
+  color: var(--color-head);
+}
+
+.btn--outline-dark:hover {
+  background: var(--color-head);
+  color: #fff;
+}
+
+.social {
+  display: flex;
+  gap: 15px;
+}
+
+.social a {
+  transition: opacity 0.2s;
+}
+
+.social a:hover {
+  opacity: 0.65;
+}
+
+/* ---------- Responsive ----------
+   ≥ 1440px: the design at full size.
+   901–1439px: the same layout scaled to fit the window (--fit is set from App.tsx).
+   ≤ 900px: stacked mobile layouts, defined at the end of each component's CSS. */
+@media (min-width: 901px) and (max-width: 1439.98px) {
+  .page {
+    zoom: var(--fit, 1);
+  }
+}
+
+@media (max-width: 900px) {
+  .page {
+    min-width: 0;
+  }
+
+  .stage {
+    width: 100%;
+  }
+
+  .section-title {
+    font-size: 32px;
+  }
+
+  .btn {
+    max-width: 100%;
+  }
+}

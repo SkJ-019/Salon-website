@@ -1,0 +1,123 @@
+/* Coordinates are relative to the section top (y=1581 on the Contact Us frame) */
+.join-team {
+  position: relative;
+  height: 444px;
+}
+
+.join-team--white {
+  background: #fff;
+}
+
+.join-team--blush {
+  background: var(--color-blush);
+}
+
+.join-team > .stage > * {
+  position: absolute;
+}
+
+.join-team__hearts {
+  left: 330px;
+  top: 96px;
+}
+
+.join-team__heart-lines {
+  left: 339px;
+  top: 79px;
+}
+
+.join-team__title {
+  left: 228.94px;
+  top: 161px;
+  color: #000;
+  white-space: nowrap;
+}
+
+.join-team__text {
+  left: 376.25px;
+  top: 238px;
+  width: 294.64px;
+  transform: translateX(-50%);
+  font-size: 18px;
+  text-align: center;
+  color: #000;
+}
+
+.join-team__email {
+  left: 196.54px;
+  top: 306px;
+  width: 346.27px;
+  height: 53px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #000;
+  font-weight: 600;
+  font-size: 23px;
+  color: #000;
+  transition: background-color 0.2s;
+}
+
+.join-team__email:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.join-team__photo {
+  left: 779.73px;
+  top: 37px;
+  width: 600.41px;
+  height: 366px;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .join-team {
+    height: auto;
+  }
+
+  .join-team > .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 56px 20px;
+    text-align: center;
+  }
+
+  .join-team > .stage > * {
+    position: static;
+  }
+
+  /* the heart outline sits over the hearts icon: +9px across, -17px up, as on desktop */
+  .join-team > .stage > .join-team__heart-lines {
+    position: absolute;
+    left: calc(50% - 33.5px + 9px);
+    top: 39px;
+  }
+
+  .join-team__title {
+    margin-top: 24px;
+    white-space: normal;
+  }
+
+  .join-team__text {
+    width: auto;
+    max-width: 295px;
+    margin-top: 12px;
+    transform: none;
+  }
+
+  .join-team__email {
+    width: 100%;
+    max-width: 346px;
+    margin-top: 24px;
+    font-size: 20px;
+  }
+
+  .join-team__photo {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    aspect-ratio: 600 / 366;
+    margin-top: 40px;
+  }
+}

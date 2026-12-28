@@ -1,0 +1,254 @@
+/* ---------- Header art ---------- */
+.our-story__perfume {
+  position: absolute;
+  left: 839px;
+  top: 133px;
+  width: 439px;
+  height: 439px;
+  object-fit: cover;
+  filter: drop-shadow(0 20px 41.6px rgba(0, 0, 0, 0.15));
+  z-index: 1;
+}
+
+/* Mirrored copy below the bottle; its 492.5 × 275 box holds a 468 × 215 image rotated -172.35° */
+.our-story__reflection {
+  position: absolute;
+  left: 795px;
+  top: 395px;
+  width: 492.54px;
+  height: 275.19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.our-story__reflection img {
+  width: 468.11px;
+  height: 214.81px;
+  flex: none;
+  transform: rotate(-172.35deg);
+}
+
+/* ---------- Philosophy (y 608–1528) ---------- */
+.philosophy {
+  position: relative;
+  height: 920px;
+  background: #fff;
+}
+
+.philosophy__title {
+  position: absolute;
+  left: 50%;
+  top: 125px;
+  transform: translateX(-50%);
+  color: #000;
+}
+
+.philosophy__icon > *,
+.philosophy__icon > img {
+  position: absolute;
+}
+
+/* small leaf: 25.4 × 26.7 image rotated -66.7° inside a 32 × 31.3 frame */
+.philosophy__leaf-small {
+  width: 32px;
+  height: 31.3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.philosophy__leaf-small img {
+  flex: none;
+  transform: rotate(-66.7deg);
+}
+
+.philosophy__name {
+  position: absolute;
+  transform: translateX(-50%);
+  font-weight: 600;
+  font-size: 18px;
+  color: #000;
+  white-space: nowrap;
+}
+
+.philosophy__text {
+  position: absolute;
+  width: 285px;
+  transform: translateX(-50%);
+  font-size: 16px;
+  text-align: center;
+  color: #000;
+}
+
+.philosophy__btn {
+  position: absolute;
+  left: 568px;
+  top: 764px;
+  width: 304px;
+  color: #000;
+}
+
+/* ---------- Our Products (y 2250–3012) ---------- */
+.products {
+  position: relative;
+  height: 762px;
+  background: #fff;
+}
+
+.products__panel {
+  position: absolute;
+  left: -25px;
+  top: -4px;
+  width: 1465px;
+  height: 695px;
+  background: var(--color-ma);
+}
+
+/* the photo is mirrored horizontally in the design */
+.products__photo {
+  position: absolute;
+  left: 767px;
+  top: 36px;
+  width: 671px;
+  height: 653px;
+  overflow: hidden;
+  transform: scaleX(-1);
+}
+
+.products__photo img {
+  position: absolute;
+  left: 0;
+  top: -0.04%;
+  width: 146.18%;
+  height: 100.08%;
+}
+
+.products__title {
+  position: absolute;
+  left: 251px;
+  top: 196px;
+  white-space: nowrap;
+}
+
+.products__text {
+  position: absolute;
+  left: 397px;
+  top: 292px;
+  width: 450px;
+  transform: translateX(-50%);
+  font-size: 18px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .our-story__perfume {
+    position: static;
+    width: min(80%, 360px);
+    height: auto;
+    aspect-ratio: 1;
+    margin: 24px 0 32px;
+  }
+
+  .our-story__reflection {
+    display: none;
+  }
+
+  .philosophy {
+    height: auto;
+    padding: 56px 20px 64px;
+  }
+
+  .philosophy .stage {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 44px 24px;
+    justify-items: center;
+  }
+
+  .philosophy__title,
+  .philosophy__btn {
+    position: static;
+    transform: none;
+    grid-column: 1 / -1;
+  }
+
+  .philosophy__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* icons, titles and texts carry desktop coordinates inline */
+  .philosophy__icon {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 64px;
+    margin-bottom: 14px;
+  }
+
+  .philosophy__icon > *,
+  .philosophy__icon > img,
+  .philosophy__name,
+  .philosophy__text {
+    position: static !important;
+  }
+
+  .philosophy__name,
+  .philosophy__text {
+    transform: none;
+  }
+
+  .philosophy__name {
+    white-space: normal;
+  }
+
+  .philosophy__text {
+    max-width: 285px;
+    margin-top: 8px;
+  }
+
+  .products {
+    height: auto;
+    background: var(--color-ma);
+  }
+
+  .products .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 56px 20px 0;
+    text-align: center;
+  }
+
+  .products__panel {
+    display: none;
+  }
+
+  .products__title,
+  .products__text {
+    position: static;
+    transform: none;
+  }
+
+  .products__text {
+    width: auto;
+    max-width: 520px;
+    margin-top: 20px;
+    font-size: 17px;
+  }
+
+  .products__photo {
+    position: relative;
+    left: auto;
+    top: auto;
+    order: 1;
+    width: calc(100% + 40px);
+    max-width: none;
+    height: auto;
+    aspect-ratio: 671 / 653;
+    margin-top: 40px;
+  }
+}

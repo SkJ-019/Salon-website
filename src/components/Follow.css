@@ -1,0 +1,150 @@
+.follow {
+  position: relative;
+  height: 797px;
+  background: var(--color-cream);
+}
+
+.follow__badge {
+  position: absolute;
+  left: 187px;
+  top: 305px;
+}
+
+.follow__bar {
+  position: absolute;
+  left: calc(50% - 20px);
+  top: 193px;
+  width: 40px;
+  height: 526px;
+  border-radius: 27px;
+  background: linear-gradient(to bottom, var(--color-ma) 24.954%, #ff8e67 82.002%);
+}
+
+.follow__content {
+  position: absolute;
+  left: 915px;
+  top: 357.5px;
+  width: 283px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.follow__text {
+  margin: 12px 0 0;
+  /* the Figma text box includes an empty second line */
+  padding-bottom: 26px;
+  font-weight: 500;
+  font-size: 18px;
+  text-align: center;
+}
+
+.follow .social {
+  margin-top: 69px;
+}
+
+/* Side tabs, flush to the right edge of the window */
+.follow__tabs {
+  position: absolute;
+  right: 0;
+  top: 63px;
+  width: 138px;
+  display: flex;
+  flex-direction: column;
+}
+
+.follow__tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: filter 0.3s ease-out;
+}
+
+.follow__tab:hover {
+  filter: brightness(0.95);
+}
+
+.follow__tab span {
+  display: block;
+  transform: rotate(-89deg);
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: 0.34em;
+  white-space: nowrap;
+  color: var(--color-head);
+}
+
+.follow__tab--facebook {
+  height: 373px;
+  background: rgba(247, 140, 101, 0.66);
+}
+
+.follow__tab--facebook span {
+  transform: translate(8px, 38px) rotate(-89deg);
+}
+
+.follow__tab--instagram {
+  height: 361px;
+  background: var(--color-ma);
+}
+
+.follow__tab--instagram span {
+  transform: translate(13px, 9px) rotate(-89deg);
+}
+
+@media (max-width: 900px) {
+  .follow {
+    height: auto;
+  }
+
+  .follow .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+    padding: 56px 20px;
+  }
+
+  .follow__badge {
+    position: static;
+    zoom: 0.85;
+  }
+
+  /* the vertical bar becomes a horizontal divider */
+  .follow__bar {
+    position: static;
+    width: min(70%, 320px);
+    height: 14px;
+    background: linear-gradient(to right, var(--color-ma) 24.954%, #ff8e67 82.002%);
+  }
+
+  .follow__content {
+    position: static;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .follow .social {
+    margin-top: 16px;
+  }
+
+  .follow__tabs {
+    position: static;
+    width: 100%;
+    flex-direction: row;
+  }
+
+  .follow__tab--facebook,
+  .follow__tab--instagram {
+    flex: 1;
+    height: 64px;
+  }
+
+  .follow__tab--facebook span,
+  .follow__tab--instagram span {
+    transform: none;
+    font-size: 15px;
+    letter-spacing: 0.25em;
+  }
+}

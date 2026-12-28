@@ -1,0 +1,154 @@
+.hero {
+  position: relative;
+  height: 991px;
+  background: #fff;
+  overflow: hidden;
+  color: #fff;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8;
+  mix-blend-mode: darken;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(35, 10, 1, 0.4);
+  backdrop-filter: blur(4.5px);
+}
+
+/* ---------- Headline ---------- */
+.hero__content {
+  position: absolute;
+  top: 333px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 880px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero__title {
+  font-weight: 600;
+  font-size: 60px;
+  line-height: 1.445;
+  text-align: center;
+  color: #fff;
+}
+
+.hero__title-accent {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  color: var(--color-ma);
+}
+
+.hero__actions {
+  display: flex;
+  gap: 38.4px;
+  margin-top: 69px; /* buttons sit at y=576 */
+  margin-left: -5px;
+}
+
+/* ---------- Contact / hours / location ---------- */
+.hero__details {
+  position: absolute;
+  inset: 801px 0 auto 0;
+  margin: 0;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+}
+
+.hero__detail {
+  position: absolute;
+  left: var(--x);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  height: 110px;
+}
+
+.hero__detail dt {
+  font-size: 14px;
+  letter-spacing: 0.4em;
+  transform: translateX(var(--title-shift));
+}
+
+.hero__detail:first-child dt {
+  margin-top: 7px;
+}
+
+.hero__detail dd {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    height: auto;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero .stage {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 136px 20px 48px;
+  }
+
+  .hero__content {
+    position: static;
+    transform: none;
+    width: 100%;
+    margin: auto 0;
+  }
+
+  .hero__title {
+    font-size: clamp(32px, 9vw, 48px);
+    line-height: 1.3;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin: 40px 0 0;
+  }
+
+  .hero__details {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 28px;
+    margin-top: 64px;
+  }
+
+  .hero__detail {
+    position: static;
+    transform: none;
+    height: auto;
+    gap: 8px;
+  }
+
+  .hero__detail dt {
+    transform: none;
+    margin-right: -0.4em;
+  }
+
+  .hero__detail:first-child dt {
+    margin-top: 0;
+  }
+}

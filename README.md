@@ -1,0 +1,55 @@
+# Atelier Rose: Salon Website
+
+A multi-page website for a fictional hair and beauty salon in East London, built in React from a Figma design.
+
+**Live site:** https://atelier-rose-salon-sandy.vercel.app
+
+## Pages
+
+- **Home:** hero, services, story, Instagram gallery and opening hours
+- **Our Story:** the salon's philosophy and products
+- **Service Menu:** five categories with prices and a sticky category bar on mobile
+- **Book Online:** a four-step booking flow (service → date → time → details) with a calendar that follows the salon's opening hours
+- **Contact Us:** contact form and careers section
+
+## Features
+
+- Responsive: a stacked mobile layout up to 900px, and the desktop design scaled to fit between 901px and 1439px
+- Client-side routing with React Router, including links to individual service sections
+- The booking flow checks each step before you can continue, blocks past dates and times, and preselects a service when you arrive from the Service Menu
+- Accessible markup: labelled controls, `aria-current` on the active page and step, and the menu closes with Esc
+
+The contact and booking forms are front-end only: nothing is sent or stored.
+
+## Tech
+
+React 19, TypeScript, Vite, React Router, plain CSS (one stylesheet per component), Oxlint.
+
+## Run locally
+
+```bash
+npm install
+npm run dev      # development server
+npm run build    # type-check and production build into dist/
+npm run preview  # serve the production build
+```
+
+## Deploying
+
+The site is set up for Vercel: `vercel.json` sends every route to `index.html` so links like `/services` load directly. If the domain changes, update the `og:url` and `og:image` tags in `index.html` to match, so link previews keep working.
+
+## Credits
+
+**Design:** [Salon Website](https://www.figma.com/community/file/1356868603662498455/salon-website) by **Faria Siddiqi**, from the Figma Community, used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The design was adapted, not copied as-is. I built it in React, then:
+
+- rewrote the text and the service menu, and replaced the placeholder items and prices
+- added a mobile layout, plus scaling for screens between 901px and 1439px
+- made the booking flow interactive (calendar, time slots based on opening hours, form checks)
+- redrew a few small graphics (dropdown arrows, the booking confirmation tick) and made the favicon from the file's lotus icon
+- shrank and recompressed the images for the web
+
+The photos and illustrations come from the Figma file and remain the property of their original creators.
+
+Atelier Rose is fictional. The phone number is from Ofcom's range reserved for drama, and the email addresses use the reserved `.example` domain.

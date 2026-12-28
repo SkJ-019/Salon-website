@@ -1,0 +1,91 @@
+.page-header {
+  position: relative;
+  height: 608px;
+  background: var(--color-blush);
+  overflow: hidden;
+}
+
+.page-header__title {
+  position: absolute;
+  font-weight: 700;
+  font-size: 50px;
+  color: #000;
+  white-space: nowrap;
+}
+
+/* centred titles pass a "left" that is their centre line */
+.page-header__title--centred {
+  transform: translateX(-50%);
+}
+
+.page-header__text {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 20px;
+  text-align: center;
+  color: #000;
+}
+
+/* The bottles-on-a-shelf picture shared by Book Appointment and Contact Us.
+   The source image holds the shelf in its top half, hence the 203.55% height. */
+.header-shelf {
+  position: absolute;
+  top: 165px;
+  width: 540px;
+  height: 394px;
+  overflow: hidden;
+  filter: drop-shadow(0 19px 34px rgba(0, 0, 0, 0.34));
+}
+
+.header-shelf img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 203.55%;
+}
+
+@media (max-width: 900px) {
+  .page-header {
+    height: auto;
+  }
+
+  .page-header .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 72px 20px 0;
+  }
+
+  /* each page passes desktop positions inline */
+  .page-header__title,
+  .page-header__text {
+    position: static !important;
+    transform: none !important;
+  }
+
+  .page-header__title {
+    margin-top: 48px;
+    font-size: clamp(32px, 9vw, 44px);
+    text-align: center;
+    white-space: normal;
+  }
+
+  .page-header__text {
+    width: auto !important;
+    max-width: 560px;
+    margin-top: 16px;
+    font-size: 17px;
+  }
+
+  .header-shelf {
+    position: relative;
+    left: auto !important;
+    top: auto;
+    width: 100%;
+    max-width: 540px;
+    height: auto;
+    aspect-ratio: 540 / 394;
+    margin: 32px 0 40px;
+  }
+}

@@ -1,0 +1,271 @@
+/* ---------- Header photo (brushes) ---------- */
+.service-menu__header-photo {
+  position: absolute;
+  left: 940px;
+  top: 97px;
+  width: 500px;
+  height: 511px;
+  background: url('/images/service-menu-header.png') right bottom / cover no-repeat;
+}
+
+/* ---------- Sections ---------- */
+.menu-section {
+  position: relative;
+}
+
+.menu-section--white {
+  background: #fff;
+}
+
+.menu-section--blush {
+  background: var(--color-blush);
+}
+
+.menu-section .stage > * {
+  position: absolute;
+}
+
+/* content column is centred on x = 757.5 */
+.menu-section__title {
+  left: 757.5px;
+  top: 116px;
+  transform: translateX(-50%);
+  color: #000;
+  white-space: nowrap;
+}
+
+.menu-section__intro {
+  left: 757.5px;
+  top: 213px;
+  width: 613px;
+  transform: translateX(-50%);
+  font-weight: 500;
+  font-size: 20px;
+  text-align: center;
+  color: #000;
+}
+
+.menu-section__category {
+  left: 380px;
+  top: 371px;
+  font-weight: 700;
+  font-size: 22px;
+  color: #000;
+}
+
+.menu-section__items {
+  left: 378px;
+  top: 436px;
+  display: grid;
+  grid-template-columns: 320px 320px;
+  grid-auto-rows: 147px;
+  column-gap: 175px;
+}
+
+.menu-item__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.menu-item__name {
+  font-weight: 600;
+  font-size: 20px;
+  color: #000;
+}
+
+.menu-item__price {
+  font-weight: 500;
+  font-size: 14px;
+  color: #000;
+  white-space: nowrap;
+}
+
+.menu-item__desc {
+  margin-top: 8px;
+  padding-left: 5px;
+  font-size: 20px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.menu-section__btn {
+  left: 757.5px;
+  top: 770px;
+  width: 304px;
+  transform: translateX(-50%);
+  color: #000;
+}
+
+.menu-section__btn:hover {
+  transform: translateX(-50%) translateY(-2px);
+}
+
+/* ---------- Sidebar ---------- */
+.menu-sidebar {
+  position: absolute;
+  left: 40px;
+  width: 201px;
+  height: 100%;
+}
+
+.menu-sidebar__item {
+  display: contents;
+}
+
+.menu-sidebar__icon {
+  left: 50%;
+  transform: translateX(-50%);
+  transition: transform 0.3s ease-out;
+}
+
+.menu-sidebar__item:hover .menu-sidebar__icon {
+  transform: translateX(-50%) translateY(-4px);
+}
+
+.menu-sidebar__label {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  padding-bottom: 19px;
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 0.2em;
+  color: #000;
+  white-space: nowrap;
+}
+
+/* active category: line under the label, 99px or as wide as the label */
+.menu-sidebar__item.is-active .menu-sidebar__label::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: max(99px, calc(100% + 7px));
+  height: 2px;
+  transform: translateX(-50%);
+  background: var(--color-ma);
+}
+
+.menu-section--blush .menu-sidebar__item.is-active .menu-sidebar__label::after {
+  background: #000;
+}
+
+/* ---------- Photo band between Skin care and Facial ---------- */
+.menu-band {
+  position: relative;
+  height: 845px;
+  background: #e8d9cf url('/images/service-menu-band.jpg') center / cover no-repeat;
+}
+
+/* ---------- Mobile ---------- */
+.menu-chips {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .service-menu__header-photo {
+    position: static;
+    width: 100%;
+    max-width: 420px;
+    height: 300px;
+    margin-top: 24px;
+    background-size: contain;
+    background-position: center bottom;
+  }
+
+  .menu-chips {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+    overflow-x: auto;
+    background: #fff;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    scrollbar-width: none;
+  }
+
+  .menu-chips__item {
+    flex: none;
+    padding: 8px 16px;
+    border: 1px solid var(--color-head);
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    text-transform: capitalize;
+  }
+
+  .menu-chips__item:hover {
+    background: var(--color-blush);
+  }
+
+  /* section heights are set inline for desktop */
+  .menu-section {
+    height: auto !important;
+    scroll-margin-top: 64px;
+  }
+
+  .menu-section .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 56px 20px 64px;
+  }
+
+  .menu-section .stage > * {
+    position: static;
+    transform: none;
+  }
+
+  .menu-sidebar {
+    display: none;
+  }
+
+  .menu-section__title {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .menu-section__intro {
+    width: auto;
+    max-width: 613px;
+    margin-top: 16px;
+    font-size: 17px;
+  }
+
+  .menu-section__category {
+    align-self: stretch;
+    max-width: 815px;
+    margin: 40px auto 20px;
+    width: 100%;
+  }
+
+  .menu-section__items {
+    width: 100%;
+    max-width: 815px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-auto-rows: auto;
+    gap: 28px 48px;
+  }
+
+  .menu-item__name,
+  .menu-item__desc {
+    font-size: 17px;
+  }
+
+  .menu-section__btn {
+    margin-top: 40px;
+  }
+
+  .menu-section__btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .menu-band {
+    height: 260px;
+  }
+}

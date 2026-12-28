@@ -1,0 +1,102 @@
+.services {
+  height: 694px;
+  padding-top: 131px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fff;
+}
+
+/* A 1440px row; icons and labels sit at the x positions from the design */
+.services__list {
+  position: relative;
+  width: var(--page-width);
+  height: 143px;
+  margin-top: 17px;
+}
+
+.services__item a {
+  display: contents;
+}
+
+.services__icon {
+  position: absolute;
+  transition: transform 0.3s ease-out;
+}
+
+.services__item:hover .services__icon {
+  transform: translateY(-6px);
+}
+
+.services__label {
+  position: absolute;
+  top: 120px;
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 0.2em;
+  color: #000;
+  white-space: nowrap;
+}
+
+.services__text {
+  width: 488px;
+  margin: 92px 0 52px;
+  font-size: 18px;
+  text-align: center;
+}
+
+.services .btn {
+  width: 251.39px;
+}
+
+@media (max-width: 900px) {
+  .services {
+    height: auto;
+    padding: 64px 20px;
+  }
+
+  .services__list {
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px 12px;
+  }
+
+  .services__item {
+    width: 150px;
+  }
+
+  .services__item a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    height: 150px;
+  }
+
+  /* the icon and label carry desktop x/y positions inline */
+  .services__icon,
+  .services__label {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+  }
+
+  .services__label {
+    font-size: 14px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .services__text {
+    width: 100%;
+    max-width: 488px;
+    margin: 40px 0 32px;
+    font-size: 17px;
+  }
+}

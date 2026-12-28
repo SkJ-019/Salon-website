@@ -1,0 +1,590 @@
+/* Booking section: y 608–1440 in the design; card at (53, 680), 1326 × 668 */
+.booking {
+  position: relative;
+  height: 832px;
+  background: #fff;
+}
+
+.booking__card {
+  position: absolute;
+  left: 53px;
+  top: 72px;
+  width: 1326px;
+  height: 668px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 8px 10px 22px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+/* ---------- Left steps panel ---------- */
+.booking__steps {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 444px;
+  border-radius: 24px;
+  background: var(--color-blush);
+}
+
+.booking__step {
+  position: absolute;
+  left: 55px;
+  width: 343px;
+  height: 82px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--color-taupe);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 18px;
+  color: #000;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.booking__step:disabled {
+  cursor: default;
+}
+
+.booking__step:not(:disabled):not(.is-active):hover {
+  background: #d4a493;
+}
+
+.booking__step.is-active {
+  background: #000;
+  color: #fff;
+}
+
+/* ---------- Right-hand content (coordinates relative to the card) ---------- */
+.booking__body > * {
+  position: absolute;
+  inset: 0;
+}
+
+.booking__label {
+  position: absolute;
+  font-weight: 500;
+  font-size: 18px;
+  color: #000;
+}
+
+.booking__required {
+  color: #bb4a21;
+}
+
+.booking__chevron {
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #000;
+}
+
+/* Step 1 – service */
+.booking__service .booking__label {
+  left: 540px;
+  top: 107px;
+}
+
+.booking__select-wrap {
+  position: absolute;
+  left: 541px;
+  top: 144px;
+  width: 635px;
+}
+
+.booking__select {
+  position: relative;
+  width: 100%;
+  height: 53px;
+  padding: 0 40px 0 18px;
+  border: 1px solid #454545;
+  border-radius: 6px;
+  background: #fff;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  text-align: left;
+  color: #000;
+  cursor: pointer;
+}
+
+.booking__placeholder {
+  color: #a3abaf;
+}
+
+.booking__menu {
+  position: absolute;
+  left: 4px;
+  top: 76px;
+  width: 630px;
+  padding: 16px 14px 14px;
+  background: #fff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.16);
+  z-index: 2;
+}
+
+.booking__menu-title {
+  margin-bottom: 8px;
+  font-weight: 500;
+  font-size: 18px;
+  color: #444;
+}
+
+.booking__option {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  height: 36px;
+  padding: 0 19px 0 6px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: #000;
+  align-items: center;
+  cursor: pointer;
+}
+
+.booking__option:hover,
+.booking__option[aria-selected='true'] {
+  background: var(--color-blush);
+}
+
+/* Step 2 – date */
+.booking__date .booking__label {
+  left: 518px;
+  top: 23px;
+}
+
+.booking__picker {
+  position: absolute;
+  top: 70px;
+  width: 306px;
+  height: 48px;
+}
+
+.booking__picker--month {
+  left: 511px;
+}
+
+.booking__picker--year {
+  left: 948px;
+}
+
+.booking__picker select {
+  width: 100%;
+  height: 100%;
+  padding: 0 36px 0 17px;
+  border: 1px solid #c9c9c9;
+  border-radius: 8px;
+  background: #fff;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  color: #000;
+  appearance: none;
+  cursor: pointer;
+}
+
+.calendar {
+  position: absolute;
+  left: 528px;
+  top: 135px;
+  display: grid;
+  grid-template-columns: repeat(7, 66.56px);
+  grid-template-rows: 49px repeat(6, 49.92px);
+  column-gap: 37.9px;
+  row-gap: 14.79px;
+  justify-items: center;
+  align-items: center;
+}
+
+.calendar__weekday {
+  font-size: 18px;
+  color: #000;
+}
+
+.calendar__day {
+  width: 66.56px;
+  height: 49.92px;
+  border: 0;
+  border-radius: 8px;
+  background: #cbcbcb;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 18px;
+  color: #000;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.calendar__day.is-weekend {
+  background: var(--color-blush);
+}
+
+.calendar__day.is-outside {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.calendar__day:not(:disabled):hover {
+  background: var(--color-taupe);
+}
+
+.calendar__day.is-selected,
+.calendar__day.is-selected:hover {
+  background: #000;
+  color: #fff;
+}
+
+.calendar__day:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Step 3 – time */
+.booking__time .booking__label {
+  left: 570px;
+  top: 50px;
+}
+
+.booking__slots {
+  position: absolute;
+  left: 570px;
+  top: 101px;
+  display: grid;
+  grid-template-columns: repeat(2, 269px);
+  grid-auto-rows: 51px;
+  column-gap: 67px;
+  row-gap: 45px;
+}
+
+.booking__slot {
+  border: 1px solid #000;
+  border-radius: 6px;
+  background: #fff;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  color: #000;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.booking__slot:hover {
+  background: var(--color-blush);
+}
+
+.booking__slot.is-selected {
+  background: #000;
+  color: #fff;
+}
+
+/* Step 4 – your information */
+.booking__info .booking__label {
+  left: 583px;
+  top: 138px;
+}
+
+.booking__info {
+  display: flex;
+  flex-direction: column;
+  gap: 46px;
+  padding: 181px 0 0 579px;
+}
+
+.booking__field {
+  width: 596px;
+  height: 64px;
+  padding: 0 22px;
+  border: 1px solid #000;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  color: #000;
+  outline: none;
+}
+
+.booking__field::placeholder {
+  color: #000;
+  opacity: 1;
+}
+
+.booking__field--name::placeholder {
+  color: rgba(0, 0, 0, 0.77);
+}
+
+.booking__field:focus {
+  box-shadow: 0 0 0 2px var(--color-accent);
+}
+
+/* Step 5 – done */
+.booking__check {
+  position: absolute;
+  left: 816px;
+  top: 176px;
+}
+
+.booking__done-title {
+  position: absolute;
+  left: 647px;
+  top: 360px;
+  width: 460px;
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: 0.2em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.booking__done-text {
+  position: absolute;
+  left: 647px;
+  top: 415px;
+  width: 460px;
+  font-size: 18px;
+  text-align: center;
+  color: #000;
+}
+
+/* 11 weekday slots need 6 rows to fit above the footer bar */
+.booking__slots--dense {
+  row-gap: 26px;
+}
+
+.booking__demo-note {
+  position: absolute;
+  left: 647px;
+  top: 520px;
+  width: 460px;
+  font-size: 14px;
+  text-align: center;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Footer bar with Back / Continue ---------- */
+.booking__footer {
+  position: absolute;
+  left: 444px;
+  right: 0;
+  top: 589px;
+  bottom: 0;
+  border-top: 1px solid #bfbfbf;
+}
+
+.booking__btn {
+  position: absolute;
+  top: 12px;
+  right: 56px;
+  width: 189px;
+  height: 53px;
+  border: 0;
+  border-radius: 6px;
+  background: #000;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 18px;
+  color: #fff;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.booking__btn--back {
+  right: 275px;
+}
+
+.booking__btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  .booking {
+    height: auto;
+    padding: 8px 16px 56px;
+  }
+
+  .booking__card {
+    position: static;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .booking__steps {
+    position: static;
+    width: auto;
+    display: flex;
+    gap: 8px;
+    padding: 14px;
+    border-radius: 24px 24px 0 0;
+  }
+
+  /* step buttons carry their desktop top inline */
+  .booking__step {
+    position: static !important;
+    flex: 1;
+    width: auto;
+    height: 56px;
+    padding: 4px 6px;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+
+  .booking__body {
+    padding: 24px 18px 28px;
+  }
+
+  .booking__body > * {
+    position: static;
+  }
+
+  .booking__body .booking__label {
+    position: static;
+    margin-bottom: 14px;
+  }
+
+  /* Step 1 – service */
+  .booking__select-wrap {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+  }
+
+  .booking__select {
+    font-size: 16px;
+  }
+
+  .booking__menu {
+    left: 0;
+    top: 62px;
+    width: 100%;
+  }
+
+  /* Step 2 – date */
+  .booking__date {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .booking__date .booking__label,
+  .calendar {
+    grid-column: 1 / -1;
+  }
+
+  .booking__date .booking__label {
+    margin-bottom: 2px;
+  }
+
+  .booking__picker {
+    position: relative;
+    left: auto !important;
+    top: auto;
+    width: auto;
+  }
+
+  .booking__picker select {
+    font-size: 16px;
+  }
+
+  .calendar {
+    position: static;
+    margin-top: 8px;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: auto;
+    gap: 6px;
+  }
+
+  .calendar__weekday {
+    font-size: 12px;
+  }
+
+  .calendar__day {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.2;
+    font-size: 15px;
+  }
+
+  /* Step 3 – time */
+  .booking__slots {
+    position: static;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    grid-auto-rows: 46px;
+    gap: 12px;
+  }
+
+  .booking__slot {
+    font-size: 14px;
+  }
+
+  /* Step 4 – your information */
+  .booking__info {
+    gap: 14px;
+    padding: 0;
+  }
+
+  .booking__info .booking__label {
+    margin-bottom: 0;
+  }
+
+  .booking__field {
+    width: 100%;
+    height: 56px;
+  }
+
+  /* Step 5 – done */
+  .booking__done {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    text-align: center;
+  }
+
+  .booking__check,
+  .booking__done-title,
+  .booking__done-text,
+  .booking__demo-note {
+    position: static;
+    width: auto;
+  }
+
+  .booking__check {
+    width: 110px;
+    height: auto;
+  }
+
+  .booking__done-title {
+    margin-top: 8px;
+    white-space: normal;
+    letter-spacing: 0.12em;
+  }
+
+  /* Back / Continue */
+  .booking__footer {
+    position: static;
+    display: flex;
+    gap: 12px;
+    padding: 14px 18px 18px;
+  }
+
+  .booking__btn,
+  .booking__btn--back {
+    position: static;
+    flex: 1;
+    width: auto;
+  }
+
+  .booking__btn--back {
+    background: #fff;
+    color: #000;
+    border: 1px solid #000;
+  }
+}
