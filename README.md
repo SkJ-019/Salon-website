@@ -2,7 +2,7 @@
 
 A multi-page website for a fictional hair and beauty salon in East London, built in React from a Figma design.
 
-**Live site:** https://atelier-rose-salon-sandy.vercel.app
+**Live site:** https://atelier-rose-salon-red.vercel.app
 
 ## Pages
 
