@@ -1,3 +1,4 @@
+import { brand } from '../data'
 import './SalonBadge.css'
 
 type Props = {
@@ -14,9 +15,8 @@ const BASE = {
   height: 300,
   ringLeft: 25.53,
   ringTop: 38.21,
-  salonLeft: 84.76,
-  salonTop: 139.4,
-  salonSize: 38,
+  nameTop: 167,
+  nameSize: 28,
   cx: 168.4,
   cy: 168.1,
   rx: 151,
@@ -41,10 +41,10 @@ export default function SalonBadge({ ringSrc, scale = 1 }: Props) {
         style={{ left: s(BASE.ringLeft), top: s(BASE.ringTop) }}
       />
       <span
-        className="badge__salon"
-        style={{ left: s(BASE.salonLeft), top: s(BASE.salonTop), fontSize: s(BASE.salonSize) }}
+        className="badge__name"
+        style={{ left: s(cx), top: s(BASE.nameTop), fontSize: s(BASE.nameSize) }}
       >
-        SALON
+        {brand.name}
       </span>
       <svg
         className="badge__text"

@@ -13,7 +13,7 @@
 }
 
 .footer--plain .footer__main {
-  min-height: 421px; /* inner pages: a full 421px band with no copyright bar */
+  min-height: 381px; /* inner pages: with the concept line, a 421px band and no copyright bar */
 }
 
 .footer__links {
@@ -63,6 +63,21 @@
   background: var(--color-rose);
   font-weight: 500;
   font-size: 14px;
+}
+
+.footer__concept {
+  padding: 10px 20px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.footer__concept a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer__concept a:hover {
+  color: var(--color-rust);
 }
 
 @media (max-width: 900px) {

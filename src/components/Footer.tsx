@@ -41,9 +41,23 @@ export default function Footer({ showBar = true }: Props) {
         </div>
       </div>
 
-      {showBar && <div className="footer__bar">
+      {showBar && (
+        <div className="footer__bar">
           © {YEAR} {brand.name}. All rights reserved.
-        </div>}
+        </div>
+      )}
+      {/* The design's CC BY 4.0 licence requires this credit */}
+      <p className="footer__concept">
+        Concept project by Sk Jawed Ali · Adapted from a{' '}
+        <a href="https://www.figma.com/community/file/1356868603662498455/salon-website" target="_blank" rel="noreferrer">
+          design by Faria Siddiqi
+        </a>{' '}
+        (
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
+          CC BY 4.0
+        </a>
+        )
+      </p>
     </footer>
   )
 }

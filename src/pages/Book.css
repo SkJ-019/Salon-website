@@ -22,6 +22,7 @@
   position: absolute;
   inset: 0 auto 0 0;
   width: 444px;
+  z-index: 1; /* above the step content, which spans the whole card */
   border-radius: 24px;
   background: var(--color-blush);
 }
@@ -84,13 +85,17 @@
 /* Step 1 – service */
 .booking__service .booking__label {
   left: 540px;
-  top: 107px;
+  top: 60px;
+}
+
+.booking__service .booking__label--services {
+  top: 178px;
 }
 
 .booking__select-wrap {
   position: absolute;
   left: 541px;
-  top: 144px;
+  top: 97px;
   width: 635px;
 }
 
@@ -116,19 +121,12 @@
 .booking__menu {
   position: absolute;
   left: 4px;
-  top: 76px;
+  top: 62px;
   width: 630px;
-  padding: 16px 14px 14px;
+  padding: 14px;
   background: #fff;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.16);
   z-index: 2;
-}
-
-.booking__menu-title {
-  margin-bottom: 8px;
-  font-weight: 500;
-  font-size: 18px;
-  color: #444;
 }
 
 .booking__option {
@@ -150,6 +148,63 @@
 .booking__option:hover,
 .booking__option[aria-selected='true'] {
   background: var(--color-blush);
+}
+
+.booking__services {
+  position: absolute;
+  left: 541px;
+  top: 215px;
+  width: 635px;
+  display: grid;
+  gap: 12px;
+}
+
+.booking__service-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 62px;
+  padding: 8px 18px;
+  border: 1px solid #c9c9c9;
+  border-radius: 6px;
+  font-size: 18px;
+  color: #000;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.booking__service-option:hover {
+  background: var(--color-cream);
+}
+
+.booking__service-option:has(:checked) {
+  border-color: #000;
+  background: var(--color-blush);
+}
+
+.booking__service-option input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #000;
+}
+
+.booking__service-name {
+  flex: 1;
+  font-weight: 500;
+}
+
+.booking__service-time {
+  font-size: 16px;
+  color: rgba(0, 0, 0, 0.65);
+  white-space: nowrap;
+}
+
+.booking__service-price {
+  min-width: 48px;
+  font-weight: 500;
+  text-align: right;
 }
 
 /* Step 2 – date */
@@ -210,7 +265,7 @@
   height: 49.92px;
   border: 0;
   border-radius: 8px;
-  background: #cbcbcb;
+  background: var(--color-blush);
   font-family: var(--font-sans);
   font-weight: 500;
   font-size: 18px;
@@ -219,26 +274,24 @@
   transition: background-color 0.2s, color 0.2s;
 }
 
-.calendar__day.is-weekend {
-  background: var(--color-blush);
+/* neighbouring months' days: still bookable, so outlined rather than greyed out */
+.calendar__day.is-outside:not(:disabled) {
+  border: 1px solid var(--color-taupe);
+  background: #fff;
 }
 
-.calendar__day.is-outside {
-  color: rgba(0, 0, 0, 0.45);
-}
-
-.calendar__day:not(:disabled):hover {
+.calendar__day:not(:disabled):not(.is-selected):hover {
   background: var(--color-taupe);
 }
 
-.calendar__day.is-selected,
-.calendar__day.is-selected:hover {
+.calendar__day.is-selected:not(:disabled) {
   background: #000;
   color: #fff;
 }
 
 .calendar__day:disabled {
-  opacity: 0.4;
+  background: #f3f3f3;
+  color: #a6a6a6;
   cursor: not-allowed;
 }
 
@@ -317,6 +370,24 @@
   box-shadow: 0 0 0 2px var(--color-accent);
 }
 
+.booking__field[aria-invalid='true'] {
+  border-color: var(--color-rust);
+}
+
+.booking__field-wrap {
+  position: relative;
+  width: 596px;
+}
+
+/* sits in the gap below the field, so nothing moves when it appears */
+.booking__error {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  font-size: 15px;
+  color: var(--color-rust);
+}
+
 /* Step 5 – done */
 .booking__check {
   position: absolute;
@@ -369,6 +440,19 @@
   top: 589px;
   bottom: 0;
   border-top: 1px solid #bfbfbf;
+}
+
+.booking__summary {
+  position: absolute;
+  left: 32px;
+  top: 12px;
+  width: 366px;
+  font-size: 16px;
+  color: #000;
+}
+
+.booking__summary-service {
+  font-weight: 700;
 }
 
 .booking__btn {
@@ -459,10 +543,36 @@
     font-size: 16px;
   }
 
-  .booking__menu {
-    left: 0;
-    top: 62px;
+  .booking__body .booking__label--services {
+    margin-top: 28px;
+  }
+
+  .booking__services {
+    position: static;
     width: 100%;
+    gap: 10px;
+  }
+
+  .booking__service-option {
+    gap: 10px;
+    min-height: 56px;
+    padding: 8px 14px;
+    font-size: 16px;
+  }
+
+  .booking__service-time {
+    font-size: 14px;
+  }
+
+  .booking__service-price {
+    min-width: 40px;
+  }
+
+  /* In flow, so the card grows to fit it instead of clipping it */
+  .booking__menu {
+    position: static;
+    width: 100%;
+    margin-top: 9px;
   }
 
   /* Step 2 – date */
@@ -533,9 +643,19 @@
     margin-bottom: 0;
   }
 
-  .booking__field {
+  .booking__field,
+  .booking__field-wrap {
     width: 100%;
+  }
+
+  .booking__field {
     height: 56px;
+  }
+
+  .booking__error {
+    position: static;
+    margin-top: 6px;
+    font-size: 14px;
   }
 
   /* Step 5 – done */
@@ -571,8 +691,14 @@
   .booking__footer {
     position: static;
     display: flex;
+    flex-wrap: wrap;
     gap: 12px;
     padding: 14px 18px 18px;
+  }
+
+  .booking__summary {
+    position: static;
+    width: 100%;
   }
 
   .booking__btn,
@@ -580,9 +706,12 @@
     position: static;
     flex: 1;
     width: auto;
+    padding: 0 8px;
+    white-space: nowrap;
   }
 
   .booking__btn--back {
+    flex: 0 0 72px;
     background: #fff;
     color: #000;
     border: 1px solid #000;

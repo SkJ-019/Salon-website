@@ -3,8 +3,9 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import PageHeader from '../components/PageHeader'
 import Footer from '../components/Footer'
 import headerShelf from '../assets/header-shelf.png'
-import { bookingCategories } from '../menuData'
+import { bookingCategories, type MenuItem } from '../menuData'
 import { openingHours } from '../data'
+import { PHONE_ERROR, formatPhone, isUkPhone, limitPhone } from '../phone'
 import './Book.css'
 
 type Step = 'service' | 'date' | 'time' | 'info' | 'done'
@@ -22,14 +23,17 @@ const MONTHS = [
 ]
 const WEEKDAYS = ['Mon', 'Tues', 'Wed', 'Thurs', 'Fri', 'Sat', 'Sun']
 
-/** Hourly slots within that day's opening hours; on today, only those that haven't started */
-function slotsFor(day: Date, now: Date) {
+/** Hourly start times that let the service finish by closing; on today, only those that haven't started */
+function slotsFor(day: Date, now: Date, minutes: number) {
   const { close } = openingHours[day.getDay()]
   const isToday = startOfDay(now).getTime() === day.getTime()
   const open = isToday ? Math.max(openingHours[day.getDay()].open, now.getHours() + 1) : openingHours[day.getDay()].open
-  if (open >= close) return []
-  const fmt = (h: number) => `${((h + 11) % 12) + 1}:00 ${h < 12 ? 'AM' : 'PM'}`
-  return Array.from({ length: close - open }, (_, i) => `${fmt(open + i)} - ${fmt(open + i + 1)}`)
+  const count = Math.max(0, Math.floor(close - minutes / 60) - open + 1)
+  const fmt = (mins: number) => {
+    const h = Math.floor(mins / 60)
+    return `${((h + 11) % 12) + 1}:${String(mins % 60).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`
+  }
+  return Array.from({ length: count }, (_, i) => `${fmt((open + i) * 60)} - ${fmt((open + i) * 60 + minutes)}`)
 }
 
 const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate())
@@ -56,15 +60,18 @@ export default function Book() {
   const today = startOfDay(now)
 
   const [step, setStep] = useState<Step>('service')
-  const [serviceId, setServiceId] = useState<string | null>(
+  const [categoryId, setCategoryId] = useState<string | null>(
     bookingCategories.some((c) => c.id === params.get('service')) ? params.get('service') : null,
   )
+  const [serviceName, setServiceName] = useState<string | null>(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [viewYear, setViewYear] = useState(today.getFullYear())
   const [viewMonth, setViewMonth] = useState(today.getMonth())
   const [date, setDate] = useState<Date | null>(null)
   const [time, setTime] = useState<string | null>(null)
   const [info, setInfo] = useState({ name: '', email: '', phone: '' })
+  // Fields the visitor has left, so errors don't appear while they're still typing
+  const [touched, setTouched] = useState({ email: false, phone: false })
 
   const selectRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -76,13 +83,27 @@ export default function Book() {
     return () => document.removeEventListener('mousedown', close)
   }, [menuOpen])
 
-  const service = bookingCategories.find((c) => c.id === serviceId)
+  const category = bookingCategories.find((c) => c.id === categoryId)
+  const service = category?.items.find((i) => i.name === serviceName)
+  const slots = (day: Date) => (service ? slotsFor(day, now, service.minutes) : [])
+
+  // Another service can have a different length, so the chosen time (and maybe day) may no longer fit
+  const chooseService = (item: MenuItem) => {
+    if (item.name === serviceName) return
+    setServiceName(item.name)
+    setTime(null)
+    if (date && slotsFor(date, now, item.minutes).length === 0) setDate(null)
+  }
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(info.email.trim())
+  const phoneOk = isUkPhone(info.phone)
+  const emailError = touched.email && info.email !== '' && !emailOk
+  const phoneError = touched.phone && info.phone !== '' && !phoneOk
   const stepIndex = order.indexOf(step)
   const canContinue =
     (step === 'service' && !!service) ||
     (step === 'date' && !!date) ||
     (step === 'time' && !!time) ||
-    (step === 'info' && info.name.trim() !== '' && /\S+@\S+\.\S+/.test(info.email) && info.phone.trim() !== '')
+    (step === 'info' && info.name.trim() !== '' && emailOk && phoneOk)
 
   const next = () => {
     if (!canContinue) return
@@ -128,8 +149,8 @@ export default function Book() {
             <div className="booking__body">
               {step === 'service' && (
                 <div className="booking__service">
-                  <label className="booking__label" id="service-label">
-                    Service <span className="booking__required">*</span>
+                  <label className="booking__label" id="category-label">
+                    Category <span className="booking__required">*</span>
                   </label>
                   <div className="booking__select-wrap" ref={selectRef}>
                     <button
@@ -137,26 +158,28 @@ export default function Book() {
                       className="booking__select"
                       aria-haspopup="listbox"
                       aria-expanded={menuOpen}
-                      aria-labelledby="service-label"
+                      aria-labelledby="category-label category-value"
                       onClick={() => setMenuOpen((o) => !o)}
                     >
-                      <span className={service ? '' : 'booking__placeholder'}>
-                        {service ? `${service.name} — from £${service.price}` : 'Select Service'}
+                      <span id="category-value" className={category ? '' : 'booking__placeholder'}>
+                        {category ? category.name : 'Select Category'}
                       </span>
                       <Chevron className="booking__chevron" />
                     </button>
                     {menuOpen && (
-                      <div className="booking__menu" role="listbox" aria-labelledby="service-label">
-                        <p className="booking__menu-title">Category</p>
+                      <div className="booking__menu" role="listbox" aria-labelledby="category-label">
                         {bookingCategories.map((c) => (
                           <button
                             key={c.id}
                             type="button"
                             role="option"
-                            aria-selected={c.id === serviceId}
+                            aria-selected={c.id === categoryId}
                             className="booking__option"
                             onClick={() => {
-                              setServiceId(c.id)
+                              if (c.id !== categoryId) {
+                                setCategoryId(c.id)
+                                setServiceName(null)
+                              }
                               setMenuOpen(false)
                             }}
                           >
@@ -167,6 +190,29 @@ export default function Book() {
                       </div>
                     )}
                   </div>
+
+                  {category && (
+                    <>
+                      <p className="booking__label booking__label--services" id="service-label">
+                        Service <span className="booking__required">*</span>
+                      </p>
+                      <div className="booking__services" role="radiogroup" aria-labelledby="service-label">
+                        {category.items.map((item) => (
+                          <label key={item.name} className="booking__service-option">
+                            <input
+                              type="radio"
+                              name="service"
+                              checked={item.name === serviceName}
+                              onChange={() => chooseService(item)}
+                            />
+                            <span className="booking__service-name">{item.name}</span>
+                            <span className="booking__service-time">{item.minutes} min</span>
+                            <span className="booking__service-price">£{item.price}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </>
+                  )}
                 </div>
               )}
 
@@ -204,12 +250,10 @@ export default function Book() {
                     ))}
                     {monthGrid(viewYear, viewMonth).map((d) => {
                       const outside = d.getMonth() !== viewMonth
-                      const weekend = d.getDay() === 0 || d.getDay() === 6
-                      const past = d < today || slotsFor(d, now).length === 0 // closed or no times left
+                      const past = d < today || slots(d).length === 0 // closed or no times left
                       const selected = date?.getTime() === d.getTime()
                       const cls = [
                         'calendar__day',
-                        weekend && 'is-weekend',
                         outside && 'is-outside',
                         selected && 'is-selected',
                       ]
@@ -244,8 +288,8 @@ export default function Book() {
                   <p className="booking__label">
                     Date &amp; Time <span className="booking__required">*</span>
                   </p>
-                  <div className={date && slotsFor(date, now).length > 10 ? 'booking__slots booking__slots--dense' : 'booking__slots'}>
-                    {date && slotsFor(date, now).map((slot) => (
+                  <div className={date && slots(date).length > 10 ? 'booking__slots booking__slots--dense' : 'booking__slots'}>
+                    {date && slots(date).map((slot) => (
                       <button
                         key={slot}
                         type="button"
@@ -272,22 +316,45 @@ export default function Book() {
                     onChange={(e) => setInfo({ ...info, name: e.target.value })}
                     autoComplete="name"
                   />
-                  <input
-                    className="booking__field"
-                    type="email"
-                    placeholder="Email Address"
-                    value={info.email}
-                    onChange={(e) => setInfo({ ...info, email: e.target.value })}
-                    autoComplete="email"
-                  />
-                  <input
-                    className="booking__field"
-                    type="tel"
-                    placeholder="Phone Number"
-                    value={info.phone}
-                    onChange={(e) => setInfo({ ...info, phone: e.target.value })}
-                    autoComplete="tel"
-                  />
+                  <div className="booking__field-wrap">
+                    <input
+                      className="booking__field"
+                      type="email"
+                      placeholder="Email Address"
+                      value={info.email}
+                      onChange={(e) => setInfo({ ...info, email: e.target.value })}
+                      onBlur={() => setTouched({ ...touched, email: true })}
+                      autoComplete="email"
+                      aria-invalid={emailError}
+                      aria-describedby={emailError ? 'email-error' : undefined}
+                    />
+                    {emailError && (
+                      <p className="booking__error" id="email-error" role="alert">
+                        Enter an email address, like name@example.com
+                      </p>
+                    )}
+                  </div>
+                  <div className="booking__field-wrap">
+                    <input
+                      className="booking__field"
+                      type="tel"
+                      placeholder="Phone Number"
+                      value={info.phone}
+                      onChange={(e) => setInfo({ ...info, phone: limitPhone(e.target.value) })}
+                      onBlur={() => {
+                        setInfo({ ...info, phone: formatPhone(info.phone) })
+                        setTouched({ ...touched, phone: true })
+                      }}
+                      autoComplete="tel"
+                      aria-invalid={phoneError}
+                      aria-describedby={phoneError ? 'phone-error' : undefined}
+                    />
+                    {phoneError && (
+                      <p className="booking__error" id="phone-error" role="alert">
+                        {PHONE_ERROR}
+                      </p>
+                    )}
+                  </div>
                 </div>
               )}
 
@@ -301,6 +368,8 @@ export default function Book() {
                   <p className="booking__done-text">
                     {service?.name} on {date?.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}, {time?.split(' - ')[0]}.
                     <br />
+                    {service?.minutes} min, £{service?.price}.
+                    <br />
                     Please arrive five minutes early. See you soon!
                   </p>
                   <p className="booking__demo-note">This is a demo site, so no real booking was made.</p>
@@ -309,6 +378,22 @@ export default function Book() {
             </div>
 
             <div className="booking__footer">
+              {service && step !== 'done' && (
+                <div className="booking__summary" role="group" aria-label="Your booking so far">
+                  <p className="booking__summary-service">
+                    {service.name} · £{service.price}
+                  </p>
+                  <p>
+                    {[
+                      `${service.minutes} min`,
+                      date?.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }),
+                      time?.split(' - ')[0],
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </p>
+                </div>
+              )}
               {step !== 'service' && step !== 'done' && (
                 <button type="button" className="booking__btn booking__btn--back" onClick={back}>
                   Back
@@ -320,7 +405,7 @@ export default function Book() {
                 </button>
               ) : (
                 <button type="button" className="booking__btn" onClick={next} disabled={!canContinue}>
-                  Continue
+                  {step === 'info' ? 'Confirm booking' : 'Continue'}
                 </button>
               )}
             </div>

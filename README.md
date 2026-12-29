@@ -9,14 +9,14 @@ A multi-page website for a fictional hair and beauty salon in East London, built
 - **Home:** hero, services, story, Instagram gallery and opening hours
 - **Our Story:** the salon's philosophy and products
 - **Service Menu:** five categories with prices and a sticky category bar on mobile
-- **Book Online:** a four-step booking flow (service → date → time → details) with a calendar that follows the salon's opening hours
+- **Book Online:** a four-step booking flow (service → date → time → details) with each service's price and duration, a running summary, and a calendar that follows the salon's opening hours
 - **Contact Us:** contact form and careers section
 
 ## Features
 
-- Responsive: a stacked mobile layout up to 900px, and the desktop design scaled to fit between 901px and 1439px
+- Responsive: a stacked mobile layout up to 900px, and the 1440px desktop design scaled down to fit smaller windows above that
 - Client-side routing with React Router, including links to individual service sections
-- The booking flow checks each step before you can continue, blocks past dates and times, and preselects a service when you arrive from the Service Menu
+- The booking flow checks each step before you can continue, only offers times that let the service finish by closing, and preselects a category when you arrive from the Service Menu
 - Accessible markup: labelled controls, `aria-current` on the active page and step, and the menu closes with Esc
 
 The contact and booking forms are front-end only: nothing is sent or stored.

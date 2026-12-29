@@ -9,7 +9,9 @@
   position: absolute;
   font-weight: 700;
   font-size: 18px;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .nav__links {

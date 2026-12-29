@@ -3,6 +3,7 @@ import { Link, NavLink } from 'react-router-dom'
 import navbarLine from '../assets/navbar-line.svg'
 import navbarLineDark from '../assets/navbar-line-dark.svg'
 import highlightedLine from '../assets/highlighted-line.svg'
+import { brand } from '../data'
 import './Nav.css'
 
 const links = [
@@ -31,7 +32,7 @@ export default function Nav({ variant }: Props) {
     <nav className={`nav nav--${variant}${open ? ' is-open' : ''}`}>
       <img className="nav__line" src={variant === 'home' ? navbarLine : navbarLineDark} alt="" />
       <Link className="nav__logo" to="/" onClick={() => setOpen(false)}>
-        SALON
+        {brand.name}
       </Link>
 
       <button

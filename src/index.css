@@ -142,10 +142,10 @@ img {
 }
 
 /* ---------- Responsive ----------
-   ≥ 1440px: the design at full size.
-   901–1439px: the same layout scaled to fit the window (--fit is set from App.tsx).
+   ≥ 901px: the 1440px design, scaled down whenever the space beside the scrollbar is
+   narrower than that (--fit is set from App.tsx and never goes above 1).
    ≤ 900px: stacked mobile layouts, defined at the end of each component's CSS. */
-@media (min-width: 901px) and (max-width: 1439.98px) {
+@media (min-width: 901px) {
   .page {
     zoom: var(--fit, 1);
   }

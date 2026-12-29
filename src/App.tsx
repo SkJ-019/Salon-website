@@ -33,7 +33,7 @@ function ScrollManager() {
   return null
 }
 
-/** Between 901px and 1439px the 1440px design is scaled to the window width (see index.css) */
+/** Above 900px, the 1440px design is scaled down to the width left beside the scrollbar (see index.css) */
 function useFitToWindow() {
   useEffect(() => {
     const update = () => {

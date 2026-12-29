@@ -1,19 +1,19 @@
 .follow {
   position: relative;
-  height: 797px;
+  height: 712px;
   background: var(--color-cream);
 }
 
 .follow__badge {
   position: absolute;
   left: 187px;
-  top: 305px;
+  top: 205px;
 }
 
 .follow__bar {
   position: absolute;
   left: calc(50% - 20px);
-  top: 193px;
+  top: 93px;
   width: 40px;
   height: 526px;
   border-radius: 27px;
@@ -23,7 +23,7 @@
 .follow__content {
   position: absolute;
   left: 915px;
-  top: 357.5px;
+  top: 257.5px;
   width: 283px;
   display: flex;
   flex-direction: column;
@@ -47,7 +47,7 @@
 .follow__tabs {
   position: absolute;
   right: 0;
-  top: 63px;
+  top: 0;
   width: 138px;
   display: flex;
   flex-direction: column;
@@ -76,7 +76,7 @@
 }
 
 .follow__tab--facebook {
-  height: 373px;
+  height: 361px;
   background: rgba(247, 140, 101, 0.66);
 }
 
@@ -85,7 +85,7 @@
 }
 
 .follow__tab--instagram {
-  height: 361px;
+  height: 351px;
   background: var(--color-ma);
 }
 

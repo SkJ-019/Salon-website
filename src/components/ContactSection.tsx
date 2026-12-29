@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import contactPerfume from '../assets/contact-perfume.jpg'
+import { PHONE_ERROR, formatPhone, isUkPhone, limitPhone } from '../phone'
 import './ContactSection.css'
 
 /**
@@ -8,11 +9,13 @@ import './ContactSection.css'
  */
 export default function ContactSection() {
   const [sent, setSent] = useState(false)
+  const [phone, setPhone] = useState('')
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     // Demo site: nothing is sent. Hook up a form service (e.g. Web3Forms) here to receive messages.
     event.currentTarget.reset()
+    setPhone('')
     setSent(true)
   }
 
@@ -31,6 +34,12 @@ export default function ContactSection() {
             name="phone"
             type="tel"
             placeholder="Phone number"
+            autoComplete="tel"
+            value={phone}
+            onChange={(e) => setPhone(limitPhone(e.target.value))}
+            onBlur={() => setPhone(formatPhone(phone))}
+            // optional, but if filled in it must be a UK number; the browser shows this message on submit
+            ref={(el) => el?.setCustomValidity(phone.trim() === '' || isUkPhone(phone) ? '' : PHONE_ERROR)}
           />
           <input
             className="contact-form__field contact-form__field--email"
