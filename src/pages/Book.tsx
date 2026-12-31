@@ -5,7 +5,7 @@ import Footer from '../components/Footer'
 import headerShelf from '../assets/header-shelf.png'
 import { ApiError, api } from '../api'
 import { isEmail } from '../../shared/details'
-import { PHONE_ERROR, formatPhone, isUkPhone, limitPhone } from '../../shared/phone'
+import { PHONE_ERROR, isPhone, limitPhone } from '../../shared/phone'
 import { bookingCategories, type MenuItem } from '../../shared/services'
 import { formatTime, londonToday, possibleTimes } from '../../shared/slots'
 import './Book.css'
@@ -113,7 +113,7 @@ export default function Book() {
     return () => controller.abort() // ignore the answer if the visitor has moved on
   }, [slotsUrl, slotsRequest])
   const emailOk = isEmail(info.email.trim())
-  const phoneOk = isUkPhone(info.phone)
+  const phoneOk = isPhone(info.phone)
   const emailError = touched.email && info.email !== '' && !emailOk
   const phoneError = touched.phone && info.phone !== '' && !phoneOk
   const stepIndex = order.indexOf(step)
@@ -421,10 +421,7 @@ export default function Book() {
                       placeholder="Phone Number"
                       value={info.phone}
                       onChange={(e) => setInfo({ ...info, phone: limitPhone(e.target.value) })}
-                      onBlur={() => {
-                        setInfo({ ...info, phone: formatPhone(info.phone) })
-                        setTouched({ ...touched, phone: true })
-                      }}
+                      onBlur={() => setTouched({ ...touched, phone: true })}
                       autoComplete="tel"
                       aria-invalid={phoneError}
                       aria-describedby={phoneError ? 'phone-error' : undefined}

@@ -22,7 +22,7 @@ export function sampleBookings(now = new Date()) {
       ends_at: new Date(start.getTime() + service.minutes * 60_000).toISOString(),
       name,
       email: `${name.toLowerCase().replace(' ', '.')}@example.com`,
-      phone: `07700 9001${String(i).padStart(2, '0')}`, // a range reserved for fiction
+      phone: `77009001${String(i).padStart(2, '0')}`, // a range reserved for fiction
       status: statuses[i % statuses.length],
     }
   }).filter((b) => b !== null)

@@ -14,12 +14,31 @@ const links = [
   { label: 'Our Story', to: '/our-story' },
 ]
 
+// The design's CC BY 4.0 licence requires this credit
+const credit = (
+  <p className="footer__concept">
+    Concept project by Sk Jawed Ali · Adapted from a{' '}
+    <a href="https://www.figma.com/community/file/1356868603662498455/salon-website" target="_blank" rel="noreferrer">
+      design by Faria Siddiqi
+    </a>{' '}
+    (
+    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
+      CC BY 4.0
+    </a>
+    )
+  </p>
+)
+
 type Props = {
   /** the copyright bar only appears on the home page design */
   showBar?: boolean
+  /** just the credit line, for the owner page */
+  creditOnly?: boolean
 }
 
-export default function Footer({ showBar = true }: Props) {
+export default function Footer({ showBar = true, creditOnly = false }: Props) {
+  if (creditOnly) return <footer>{credit}</footer>
+
   return (
     <footer className={showBar ? 'footer' : 'footer footer--plain'}>
       <div className="footer__main">
@@ -46,18 +65,7 @@ export default function Footer({ showBar = true }: Props) {
           © {YEAR} {brand.name}. All rights reserved.
         </div>
       )}
-      {/* The design's CC BY 4.0 licence requires this credit */}
-      <p className="footer__concept">
-        Concept project by Sk Jawed Ali · Adapted from a{' '}
-        <a href="https://www.figma.com/community/file/1356868603662498455/salon-website" target="_blank" rel="noreferrer">
-          design by Faria Siddiqi
-        </a>{' '}
-        (
-        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
-          CC BY 4.0
-        </a>
-        )
-      </p>
+      {credit}
     </footer>
   )
 }

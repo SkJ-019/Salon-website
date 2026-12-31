@@ -1,7 +1,8 @@
 import { Fragment, useEffect, useState, type FormEvent } from 'react'
-import Nav from '../components/Nav'
+import { Link } from 'react-router-dom'
 import Footer from '../components/Footer'
 import { ApiError, api } from '../api'
+import { brand } from '../data'
 import { serviceNames, type ServiceId } from '../../shared/services'
 import { formatTime, londonTime } from '../../shared/slots'
 import './Owner.css'
@@ -83,14 +84,23 @@ export default function Owner() {
 
   return (
     <>
-      <header className="page-header owner__header">
-        <div className="stage">
-          <Nav variant="page" />
-          <h1 className="page-header__title owner__title">Bookings</h1>
+      <header className="owner__header">
+        <div className="owner__inner">
+          <div className="owner__bar">
+            <Link className="owner__logo" to="/">
+              {brand.name}
+            </Link>
+            {Array.isArray(view) && (
+              <button type="button" className="owner__btn" onClick={logOut}>
+                Log out
+              </button>
+            )}
+          </div>
+          <h1 className="owner__title">Bookings</h1>
         </div>
       </header>
 
-      <main className="owner">
+      <main className="owner owner__inner">
         {message && (
           <p className="owner__message" role="alert">
             {message}
@@ -127,14 +137,9 @@ export default function Owner() {
 
         {Array.isArray(view) && (
           <>
-            <div className="owner__bar">
-              <p>
-                {view.filter((b) => b.status === 'pending').length} waiting to be confirmed · {view.length} in total
-              </p>
-              <button type="button" className="owner__btn" onClick={logOut}>
-                Log out
-              </button>
-            </div>
+            <p>
+              {view.filter((b) => b.status === 'pending').length} waiting to be confirmed · {view.length} in total
+            </p>
 
             {view.length === 0 && <p>No bookings yet.</p>}
 
@@ -189,7 +194,7 @@ export default function Owner() {
           </>
         )}
       </main>
-      <Footer showBar={false} />
+      <Footer creditOnly />
     </>
   )
 }

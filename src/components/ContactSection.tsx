@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import contactPerfume from '../assets/contact-perfume.jpg'
-import { PHONE_ERROR, formatPhone, isUkPhone, limitPhone } from '../../shared/phone'
+import { PHONE_ERROR, isPhone, limitPhone } from '../../shared/phone'
 import './ContactSection.css'
 
 /**
@@ -37,9 +37,8 @@ export default function ContactSection() {
             autoComplete="tel"
             value={phone}
             onChange={(e) => setPhone(limitPhone(e.target.value))}
-            onBlur={() => setPhone(formatPhone(phone))}
-            // optional, but if filled in it must be a UK number; the browser shows this message on submit
-            ref={(el) => el?.setCustomValidity(phone.trim() === '' || isUkPhone(phone) ? '' : PHONE_ERROR)}
+            // optional, but if filled in it must be a full number; the browser shows this message on submit
+            ref={(el) => el?.setCustomValidity(phone === '' || isPhone(phone) ? '' : PHONE_ERROR)}
           />
           <input
             className="contact-form__field contact-form__field--email"

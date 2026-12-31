@@ -1,17 +1,32 @@
 .owner__header {
-  height: 260px;
+  padding: 36px 0 32px;
+  background: var(--color-blush);
+}
+
+.owner__inner {
+  width: 1252px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.owner__logo {
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #000;
 }
 
 .owner__title {
-  left: 94px;
-  top: 145px;
+  margin-top: 12px;
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1.2;
+  color: #000;
 }
 
 .owner {
-  width: 1252px;
-  max-width: 100%;
-  min-height: 480px;
-  margin: 0 auto;
+  min-height: calc(100vh - 220px); /* keeps the credit line at the bottom on short pages */
   padding: 48px 0 80px;
   font-size: 17px;
   color: #000;
@@ -26,6 +41,7 @@
 .owner__login {
   display: grid;
   justify-items: start;
+  grid-template-columns: minmax(0, 1fr); /* lets the input shrink on phones */
   gap: 14px;
 }
 
@@ -53,6 +69,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  min-height: 42px; /* same height with or without the Log out button */
 }
 
 .owner__day {
@@ -138,8 +155,12 @@
 
 @media (max-width: 900px) {
   .owner__header {
-    height: auto;
-    padding-bottom: 32px;
+    padding: 24px 20px;
+  }
+
+  .owner__title {
+    margin-top: 12px;
+    font-size: 34px;
   }
 
   .owner {
