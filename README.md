@@ -12,6 +12,7 @@ A multi-page website for a fictional hair and beauty salon in East London, built
 - **Book Online:** a four-step booking flow (service → date → time → details) with each service's price and duration, a running summary, and a calendar that follows the salon's opening hours
 - **Contact Us:** contact form and careers section
 - **Owner** (`/owner`, not linked): password-protected list of bookings to confirm or cancel
+- **Owner demo** (`/owner-demo`, linked in the footer): a read-only copy with made-up bookings, generated in the browser
 
 ## Features
 
@@ -20,7 +21,7 @@ A multi-page website for a fictional hair and beauty salon in East London, built
 - The booking flow checks each step before you can continue, only offers times that let the service finish by closing, and preselects a category when you arrive from the Service Menu
 - Accessible markup: labelled controls, `aria-current` on the active page and step, and the menu closes with Esc
 
-The contact form is front-end only: nothing is sent. Bookings are stored, but no emails go out, and everything is replaced with sample bookings once a day.
+The contact form is a labelled demo: nothing is sent or saved. Bookings are stored, but no emails go out, and everything is replaced with sample bookings once a day.
 
 ## How booking works
 

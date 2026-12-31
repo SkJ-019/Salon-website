@@ -28,6 +28,7 @@ export default function ContactSection() {
         <h2 className="section-title contact-section__title">Contact Us</h2>
 
         <form className="contact-form" onSubmit={handleSubmit}>
+          <p className="contact-form__demo">Demo form: messages aren’t sent or saved</p>
           <input className="contact-form__field contact-form__field--name" name="name" placeholder="Name" required />
           <input
             className="contact-form__field contact-form__field--phone"

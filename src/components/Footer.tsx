@@ -12,6 +12,7 @@ const links = [
   { label: 'Service Menu', to: '/services' },
   { label: 'Book Online', to: '/book' },
   { label: 'Our Story', to: '/our-story' },
+  { label: 'View owner demo', to: '/owner-demo' },
 ]
 
 // The design's CC BY 4.0 licence requires this credit

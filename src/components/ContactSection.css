@@ -29,6 +29,17 @@
   color: #000;
 }
 
+.contact-form__demo {
+  position: absolute;
+  left: 781.69px;
+  top: 128px;
+  width: 596.13px;
+  font-weight: 500;
+  font-size: 17px;
+  text-align: center;
+  color: #000;
+}
+
 .contact-form__field {
   position: absolute;
   height: 64px;
@@ -139,6 +150,11 @@
     flex-direction: column;
     gap: 16px;
     padding: 28px 20px 56px;
+  }
+
+  .contact-form__demo {
+    position: static;
+    width: auto;
   }
 
   .contact-form .contact-form__field {

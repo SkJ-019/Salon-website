@@ -6,6 +6,7 @@ import ServiceMenu from './pages/ServiceMenu'
 import Book from './pages/Book'
 import Contact from './pages/Contact'
 import Owner from './pages/Owner'
+import OwnerDemo from './pages/OwnerDemo'
 import NotFound from './pages/NotFound'
 import { brand } from './data'
 
@@ -15,6 +16,7 @@ const pageTitles: Record<string, string> = {
   '/book': 'Book an Appointment',
   '/contact': 'Contact Us',
   '/owner': 'Owner',
+  '/owner-demo': 'Owner Demo',
 }
 
 /** Scroll to the #hash target after navigating, or to the top of a new page; set the tab title */
@@ -63,6 +65,7 @@ export default function App() {
         <Route path="/book" element={<Book />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/owner" element={<Owner />} />
+        <Route path="/owner-demo" element={<OwnerDemo />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </div>

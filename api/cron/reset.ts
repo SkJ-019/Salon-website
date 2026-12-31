@@ -1,7 +1,7 @@
 import { sameSecret } from '../_lib/auth.js'
 import { connect } from '../_lib/db.js'
 import { HttpError, env, json, route } from '../_lib/http.js'
-import { sampleBookings } from '../_lib/samples.js'
+import { sampleBookings } from '../../shared/samples.js'
 
 /** GET /api/cron/reset, called daily by Vercel (see vercel.json), which sends CRON_SECRET by itself */
 export const GET = route(async (request) => {

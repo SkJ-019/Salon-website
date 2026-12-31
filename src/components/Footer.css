@@ -19,7 +19,7 @@
 .footer__links {
   display: flex;
   flex-direction: column;
-  gap: 37px;
+  gap: 28px;
   font-weight: 700;
   font-size: 16px;
   white-space: nowrap;
