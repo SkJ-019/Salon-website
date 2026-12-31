@@ -7,7 +7,7 @@
   background: #fff;
 }
 
-/* A 1440px row; icons and labels sit at the x positions from the design */
+/* A 1440px row; icons sit at the x positions from the design, labels centred under them */
 .services__list {
   position: relative;
   width: var(--page-width);
@@ -31,6 +31,8 @@
 .services__label {
   position: absolute;
   top: 120px;
+  transform: translateX(-50%);
+  padding-left: 0.2em; /* balances the trailing letter-spacing */
   font-weight: 500;
   font-size: 16px;
   letter-spacing: 0.2em;
@@ -88,6 +90,7 @@
   }
 
   .services__label {
+    transform: none;
     font-size: 14px;
     white-space: normal;
     text-align: center;

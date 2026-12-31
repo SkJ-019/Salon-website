@@ -1,4 +1,17 @@
-import type { ServiceId } from './components/serviceIcons'
+/**
+ * The service list: the single source of names, prices and durations.
+ * The website shows it, and the server looks bookings up in it instead of trusting the browser.
+ */
+export type ServiceId = 'hair' | 'makeup' | 'nails' | 'skincare' | 'facial'
+
+/** Category names, used everywhere on the site */
+export const serviceNames: Record<ServiceId, string> = {
+  hair: 'Hair',
+  makeup: 'Makeup',
+  nails: 'Manicure & Pedicure',
+  skincare: 'Skincare',
+  facial: 'Facial',
+}
 
 export type MenuItem = { name: string; price: number; minutes: number; description: string }
 
@@ -14,7 +27,7 @@ export type MenuSection = {
 export const menuSections: MenuSection[] = [
   {
     id: 'hair',
-    title: 'Hair',
+    title: serviceNames.hair,
     intro: 'Stylish cuts, gorgeous styling, beautiful colour and nourishing treatments. Choose your dream service!',
     category: 'Haircuts',
     items: [
@@ -26,7 +39,7 @@ export const menuSections: MenuSection[] = [
   },
   {
     id: 'makeup',
-    title: 'Make up',
+    title: serviceNames.makeup,
     intro: 'Makeup for every occasion, from a natural glow to full glam.',
     category: 'Makeup',
     items: [
@@ -38,7 +51,7 @@ export const menuSections: MenuSection[] = [
   },
   {
     id: 'nails',
-    title: 'Manicure Pedicure',
+    title: serviceNames.nails,
     intro: 'Healthy, beautifully finished nails, with a relaxing massage included in every treatment.',
     category: 'Nails',
     items: [
@@ -50,7 +63,7 @@ export const menuSections: MenuSection[] = [
   },
   {
     id: 'skincare',
-    title: 'Skin care',
+    title: serviceNames.skincare,
     intro: 'Targeted treatments that leave your skin calm, clear and glowing.',
     category: 'Treatments',
     items: [
@@ -62,7 +75,7 @@ export const menuSections: MenuSection[] = [
   },
   {
     id: 'facial',
-    title: 'Facial',
+    title: serviceNames.facial,
     intro: 'Unwind with a facial tailored to your skin, finished with a relaxing massage.',
     category: 'Facials',
     items: [
@@ -77,7 +90,16 @@ export const menuSections: MenuSection[] = [
 /** Booking: categories for the dropdown (lowest price shown as "from £…") and the services in each */
 export const bookingCategories = menuSections.map((s) => ({
   id: s.id,
-  name: s.id === 'makeup' ? 'Makeup' : s.id === 'skincare' ? 'Skincare' : s.title,
+  name: s.title,
   price: Math.min(...s.items.map((i) => i.price)),
   items: s.items,
 }))
+
+/** Finds a service by its exact name, with the category it belongs to */
+export function findService(name: unknown) {
+  for (const section of menuSections) {
+    const item = section.items.find((i) => i.name === name)
+    if (item) return { ...item, category: section.id }
+  }
+  return null
+}

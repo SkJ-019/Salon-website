@@ -3,13 +3,13 @@ import ServiceIcon from './ServiceIcon'
 import { serviceIcons, serviceOrder, type ServiceId } from './serviceIcons'
 import './Services.css'
 
-/** Positions from the home page design: icon/label left edges (page px) and icon offset from row top */
-const layout: Record<ServiceId, { iconX: number; labelX: number; offset: number }> = {
-  hair: { iconX: 215, labelX: 233, offset: 20 },
-  makeup: { iconX: 405, labelX: 419, offset: 0 },
-  nails: { iconX: 690, labelX: 634, offset: 29 },
-  skincare: { iconX: 935, labelX: 935, offset: 24 },
-  facial: { iconX: 1136, labelX: 1146, offset: 22 },
+/** Positions from the home page design: icon left edges (page px) and icon offset from row top */
+const layout: Record<ServiceId, { iconX: number; offset: number }> = {
+  hair: { iconX: 215, offset: 20 },
+  makeup: { iconX: 405, offset: 0 },
+  nails: { iconX: 690, offset: 29 },
+  skincare: { iconX: 935, offset: 24 },
+  facial: { iconX: 1136, offset: 22 },
 }
 
 export default function Services() {
@@ -26,7 +26,7 @@ export default function Services() {
                 className="services__icon"
                 style={{ position: 'absolute', left: layout[id].iconX, top: layout[id].offset }}
               />
-              <span className="services__label" style={{ left: layout[id].labelX }}>
+              <span className="services__label" style={{ left: layout[id].iconX + serviceIcons[id].size / 2 }}>
                 {serviceIcons[id].label}
               </span>
             </Link>

@@ -6,12 +6,8 @@ import { contactInfo } from '../data'
 import './Hero.css'
 
 
-// Column centres and title offsets measured from the design
-const detailPositions = [
-  { '--x': '293px', '--title-shift': '-11px' },
-  { '--x': '751px', '--title-shift': '-6px' },
-  { '--x': '1236.5px', '--title-shift': '-6px' },
-].map((v) => v as CSSProperties)
+// Column centres: evenly spaced around the middle of the 1440px stage
+const detailPositions = ['264px', '720px', '1176px'].map((x) => ({ '--x': x }) as CSSProperties)
 
 export default function Hero() {
   return (

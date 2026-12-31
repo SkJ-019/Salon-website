@@ -6,7 +6,7 @@ import ContactSection from '../components/ContactSection'
 import JoinTeam from '../components/JoinTeam'
 import Info from '../components/Info'
 import Footer from '../components/Footer'
-import { menuSections, type MenuSection } from '../menuData'
+import { menuSections, type MenuSection } from '../../shared/services'
 import './ServiceMenu.css'
 
 /** Sidebar icon/label tops inside a section, measured on the Hair section of the design */

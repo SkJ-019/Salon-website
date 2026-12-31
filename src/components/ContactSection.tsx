@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import contactPerfume from '../assets/contact-perfume.jpg'
-import { PHONE_ERROR, formatPhone, isUkPhone, limitPhone } from '../phone'
+import { PHONE_ERROR, formatPhone, isUkPhone, limitPhone } from '../../shared/phone'
 import './ContactSection.css'
 
 /**

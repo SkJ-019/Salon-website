@@ -151,7 +151,7 @@
   background: #000;
 }
 
-/* ---------- Photo band between Skin care and Facial ---------- */
+/* ---------- Photo band between Skincare and Facial ---------- */
 .menu-band {
   position: relative;
   height: 845px;
@@ -196,7 +196,6 @@
     font-size: 14px;
     letter-spacing: 0.05em;
     white-space: nowrap;
-    text-transform: capitalize;
   }
 
   .menu-chips__item:hover {

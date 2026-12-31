@@ -301,10 +301,35 @@
   top: 50px;
 }
 
-.booking__slots {
+.booking__times {
   position: absolute;
   left: 570px;
   top: 101px;
+  width: 605px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 18px;
+  color: #000;
+}
+
+.booking__notice {
+  font-weight: 500;
+  color: var(--color-rust);
+}
+
+.booking__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  color: inherit;
+  cursor: pointer;
+}
+
+.booking__slots {
   display: grid;
   grid-template-columns: repeat(2, 269px);
   grid-auto-rows: 51px;
@@ -368,6 +393,26 @@
 
 .booking__field:focus {
   box-shadow: 0 0 0 2px var(--color-accent);
+}
+
+.booking__demo-warning {
+  position: absolute;
+  left: 579px;
+  top: 78px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: var(--color-blush);
+  font-weight: 500;
+  font-size: 16px;
+  color: #000;
+}
+
+.booking__send-error {
+  position: absolute;
+  left: 579px;
+  top: 524px;
+  font-weight: 500;
+  color: var(--color-rust);
 }
 
 .booking__field[aria-invalid='true'] {
@@ -622,8 +667,13 @@
   }
 
   /* Step 3 – time */
-  .booking__slots {
+  .booking__times {
     position: static;
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .booking__slots {
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     grid-auto-rows: 46px;
     gap: 12px;
@@ -650,6 +700,11 @@
 
   .booking__field {
     height: 56px;
+  }
+
+  .booking__demo-warning,
+  .booking__send-error {
+    position: static;
   }
 
   .booking__error {

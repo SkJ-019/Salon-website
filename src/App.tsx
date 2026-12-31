@@ -5,6 +5,8 @@ import OurStory from './pages/OurStory'
 import ServiceMenu from './pages/ServiceMenu'
 import Book from './pages/Book'
 import Contact from './pages/Contact'
+import Owner from './pages/Owner'
+import NotFound from './pages/NotFound'
 import { brand } from './data'
 
 const pageTitles: Record<string, string> = {
@@ -12,13 +14,16 @@ const pageTitles: Record<string, string> = {
   '/services': 'Service Menu & Prices',
   '/book': 'Book an Appointment',
   '/contact': 'Contact Us',
+  '/owner': 'Owner',
 }
 
 /** Scroll to the #hash target after navigating, or to the top of a new page; set the tab title */
 function ScrollManager() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
-    const page = pageTitles[pathname]
+    // ignore a trailing slash, as the router does
+    const path = pathname.replace(/\/+$/, '') || '/'
+    const page = path === '/' ? undefined : (pageTitles[path] ?? 'Page not found')
     document.title = page
       ? `${page} | ${brand.name}`
       : `${brand.name} | ${brand.tagline}`
@@ -57,7 +62,8 @@ export default function App() {
         <Route path="/services" element={<ServiceMenu />} />
         <Route path="/book" element={<Book />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="*" element={<Home />} />
+        <Route path="/owner" element={<Owner />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </div>
   )

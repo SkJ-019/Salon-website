@@ -1,0 +1,161 @@
+.owner__header {
+  height: 260px;
+}
+
+.owner__title {
+  left: 94px;
+  top: 145px;
+}
+
+.owner {
+  width: 1252px;
+  max-width: 100%;
+  min-height: 480px;
+  margin: 0 auto;
+  padding: 48px 0 80px;
+  font-size: 17px;
+  color: #000;
+}
+
+.owner__message {
+  margin-bottom: 20px;
+  font-weight: 500;
+  color: var(--color-rust);
+}
+
+.owner__login {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+
+.owner__login label {
+  font-weight: 500;
+}
+
+.owner__login input {
+  width: 380px;
+  max-width: 100%;
+  height: 56px;
+  padding: 0 18px;
+  border: 1px solid #000;
+  border-radius: 8px;
+  font: inherit;
+  outline: none;
+}
+
+.owner__login input:focus {
+  box-shadow: 0 0 0 2px var(--color-accent);
+}
+
+.owner__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.owner__day {
+  margin-top: 36px;
+}
+
+.owner__day h2 {
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.owner__booking {
+  display: grid;
+  grid-template-columns: 200px 1fr 1.2fr 110px 210px;
+  align-items: center;
+  gap: 20px;
+  margin-top: 12px;
+  padding: 16px 20px;
+  border: 1px solid #c9c9c9;
+  border-radius: 8px;
+}
+
+.owner__booking.is-pending {
+  border-color: var(--color-taupe);
+  background: var(--color-blush);
+}
+
+.owner__booking.is-cancelled {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.owner__booking.is-cancelled strong {
+  text-decoration: line-through;
+}
+
+.owner__booking strong,
+.owner__booking span {
+  display: block;
+  font-weight: 400;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.owner__booking strong,
+.owner__time {
+  font-weight: 500;
+  font-size: 17px;
+}
+
+.owner__status {
+  text-transform: capitalize;
+}
+
+.owner__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.owner__btn {
+  flex: none;
+  white-space: nowrap;
+  height: 42px;
+  padding: 0 18px;
+  border: 1px solid #000;
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+  font-weight: 500;
+  color: #000;
+  cursor: pointer;
+}
+
+.owner__btn--main {
+  background: #000;
+  color: #fff;
+}
+
+.owner__btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (max-width: 900px) {
+  .owner__header {
+    height: auto;
+    padding-bottom: 32px;
+  }
+
+  .owner {
+    padding: 32px 20px 56px;
+  }
+
+  .owner__booking {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .owner__actions {
+    justify-content: flex-start;
+  }
+
+  .owner__actions:empty {
+    display: none;
+  }
+}

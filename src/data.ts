@@ -12,17 +12,6 @@ export const brand = {
   instagramHandle: '@atelierrose.demo',
 }
 
-/** Opening hours, also used to offer booking slots (24h clock: open–close) */
-export const openingHours: Record<number, { open: number; close: number }> = {
-  0: { open: 10, close: 16 }, // Sunday
-  1: { open: 9, close: 20 },
-  2: { open: 9, close: 20 },
-  3: { open: 9, close: 20 },
-  4: { open: 9, close: 20 },
-  5: { open: 9, close: 20 },
-  6: { open: 9, close: 18 }, // Saturday
-}
-
 export const contactInfo = [
   { title: 'CONTACT', lines: [`T: ${brand.phone}`, brand.email] },
   {

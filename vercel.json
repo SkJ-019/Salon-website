@@ -1,4 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "trailingSlash": false,
+  "regions": ["sin1"],
+  "rewrites": [{ "source": "/(our-story|services|book|contact|owner)", "destination": "/index.html" }],
+  "headers": [{ "source": "/owner", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }],
+  "crons": [{ "path": "/api/cron/reset", "schedule": "0 3 * * *" }]
 }

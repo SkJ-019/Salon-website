@@ -3,9 +3,11 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import PageHeader from '../components/PageHeader'
 import Footer from '../components/Footer'
 import headerShelf from '../assets/header-shelf.png'
-import { bookingCategories, type MenuItem } from '../menuData'
-import { openingHours } from '../data'
-import { PHONE_ERROR, formatPhone, isUkPhone, limitPhone } from '../phone'
+import { ApiError, api } from '../api'
+import { isEmail } from '../../shared/details'
+import { PHONE_ERROR, formatPhone, isUkPhone, limitPhone } from '../../shared/phone'
+import { bookingCategories, type MenuItem } from '../../shared/services'
+import { formatTime, londonToday, possibleTimes } from '../../shared/slots'
 import './Book.css'
 
 type Step = 'service' | 'date' | 'time' | 'info' | 'done'
@@ -23,20 +25,9 @@ const MONTHS = [
 ]
 const WEEKDAYS = ['Mon', 'Tues', 'Wed', 'Thurs', 'Fri', 'Sat', 'Sun']
 
-/** Hourly start times that let the service finish by closing; on today, only those that haven't started */
-function slotsFor(day: Date, now: Date, minutes: number) {
-  const { close } = openingHours[day.getDay()]
-  const isToday = startOfDay(now).getTime() === day.getTime()
-  const open = isToday ? Math.max(openingHours[day.getDay()].open, now.getHours() + 1) : openingHours[day.getDay()].open
-  const count = Math.max(0, Math.floor(close - minutes / 60) - open + 1)
-  const fmt = (mins: number) => {
-    const h = Math.floor(mins / 60)
-    return `${((h + 11) % 12) + 1}:${String(mins % 60).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`
-  }
-  return Array.from({ length: count }, (_, i) => `${fmt((open + i) * 60)} - ${fmt((open + i) * 60 + minutes)}`)
-}
-
-const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate())
+/** A calendar day as 'YYYY-MM-DD', the way the API writes dates */
+const toDateString = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 
 /** 6 rows × 7 days, Monday first, including the neighbouring months' days */
 function monthGrid(year: number, month: number) {
@@ -57,7 +48,9 @@ export default function Book() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const [now] = useState(() => new Date())
-  const today = startOfDay(now)
+  // The salon's today, which can differ from the visitor's
+  const [year, month, day] = londonToday(now).split('-').map(Number)
+  const today = new Date(year, month - 1, day)
 
   const [step, setStep] = useState<Step>('service')
   const [categoryId, setCategoryId] = useState<string | null>(
@@ -68,7 +61,12 @@ export default function Book() {
   const [viewYear, setViewYear] = useState(today.getFullYear())
   const [viewMonth, setViewMonth] = useState(today.getMonth())
   const [date, setDate] = useState<Date | null>(null)
-  const [time, setTime] = useState<string | null>(null)
+  const [time, setTime] = useState<string | null>(null) // 'HH:mm', London time
+  const [slots, setSlots] = useState<string[] | 'loading' | 'error'>('loading')
+  const [slotTaken, setSlotTaken] = useState(false)
+  const [slotsRequest, setSlotsRequest] = useState(0) // goes up to load the slots again
+  const [sending, setSending] = useState(false)
+  const [sendError, setSendError] = useState(false)
   const [info, setInfo] = useState({ name: '', email: '', phone: '' })
   // Fields the visitor has left, so errors don't appear while they're still typing
   const [touched, setTouched] = useState({ email: false, phone: false })
@@ -85,16 +83,36 @@ export default function Book() {
 
   const category = bookingCategories.find((c) => c.id === categoryId)
   const service = category?.items.find((i) => i.name === serviceName)
-  const slots = (day: Date) => (service ? slotsFor(day, now, service.minutes) : [])
+  const couldBook = (d: Date, minutes = service?.minutes) =>
+    minutes !== undefined && d >= today && possibleTimes(toDateString(d), minutes, now).length > 0
 
   // Another service can have a different length, so the chosen time (and maybe day) may no longer fit
   const chooseService = (item: MenuItem) => {
     if (item.name === serviceName) return
     setServiceName(item.name)
     setTime(null)
-    if (date && slotsFor(date, now, item.minutes).length === 0) setDate(null)
+    if (date && !couldBook(date, item.minutes)) setDate(null)
   }
-  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(info.email.trim())
+
+  // Opening the time step asks the server which slots are still free
+  const slotsUrl =
+    step === 'time' && service && date
+      ? `/api/slots?${new URLSearchParams({ service: service.name, date: toDateString(date) })}`
+      : null
+  useEffect(() => {
+    if (!slotsUrl) return
+    const controller = new AbortController()
+    api<{ slots: string[] }>(slotsUrl, { signal: controller.signal })
+      .then((data) => {
+        setSlots(data.slots)
+        setTime((t) => (t && data.slots.includes(t) ? t : null))
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setSlots('error')
+      })
+    return () => controller.abort() // ignore the answer if the visitor has moved on
+  }, [slotsUrl, slotsRequest])
+  const emailOk = isEmail(info.email.trim())
   const phoneOk = isUkPhone(info.phone)
   const emailError = touched.email && info.email !== '' && !emailOk
   const phoneError = touched.phone && info.phone !== '' && !phoneOk
@@ -102,15 +120,49 @@ export default function Book() {
   const canContinue =
     (step === 'service' && !!service) ||
     (step === 'date' && !!date) ||
-    (step === 'time' && !!time) ||
+    (step === 'time' && Array.isArray(slots) && !!time) ||
     (step === 'info' && info.name.trim() !== '' && emailOk && phoneOk)
 
-  const next = () => {
-    if (!canContinue) return
-    // Demo site: no booking is stored. A real site would send it to a booking backend here.
-    setStep(order[stepIndex + 1])
+  const goTo = (target: Step) => {
+    setSlotTaken(false)
+    setSendError(false)
+    if (target === 'time') setSlots('loading')
+    setStep(target)
   }
-  const back = () => setStep(order[stepIndex - 1])
+  const retrySlots = () => {
+    setSlots('loading')
+    setSlotsRequest((n) => n + 1)
+  }
+  const back = () => goTo(order[stepIndex - 1])
+  const next = () => {
+    if (!canContinue || sending) return
+    if (step === 'info') void sendBooking()
+    else goTo(order[stepIndex + 1])
+  }
+
+  const sendBooking = async () => {
+    if (!service || !date || !time) return
+    setSending(true)
+    setSendError(false)
+    try {
+      await api('/api/bookings', {
+        method: 'POST',
+        body: { service: service.name, date: toDateString(date), time, ...info },
+      })
+      goTo('done')
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 409) {
+        // Someone else got there first: back to the times, keeping the details typed so far
+        setTime(null)
+        goTo('time')
+        setSlotTaken(true)
+      } else {
+        setSendError(true)
+      }
+    } finally {
+      setSending(false)
+    }
+  }
 
   const years = [today.getFullYear(), today.getFullYear() + 1]
 
@@ -136,8 +188,8 @@ export default function Book() {
                     type="button"
                     className={active ? 'booking__step is-active' : 'booking__step'}
                     style={{ top: 94 + i * 116 }}
-                    disabled={!reachable}
-                    onClick={() => setStep(s.steps[0])}
+                    disabled={!reachable || sending}
+                    onClick={() => goTo(s.steps[0])}
                     aria-current={active ? 'step' : undefined}
                   >
                     {s.label}
@@ -250,7 +302,7 @@ export default function Book() {
                     ))}
                     {monthGrid(viewYear, viewMonth).map((d) => {
                       const outside = d.getMonth() !== viewMonth
-                      const past = d < today || slots(d).length === 0 // closed or no times left
+                      const past = !couldBook(d) // gone, or no opening hours left
                       const selected = date?.getTime() === d.getTime()
                       const cls = [
                         'calendar__day',
@@ -288,30 +340,58 @@ export default function Book() {
                   <p className="booking__label">
                     Date &amp; Time <span className="booking__required">*</span>
                   </p>
-                  <div className={date && slots(date).length > 10 ? 'booking__slots booking__slots--dense' : 'booking__slots'}>
-                    {date && slots(date).map((slot) => (
-                      <button
-                        key={slot}
-                        type="button"
-                        className={slot === time ? 'booking__slot is-selected' : 'booking__slot'}
-                        aria-pressed={slot === time}
-                        onClick={() => setTime(slot)}
-                      >
-                        {slot}
-                      </button>
-                    ))}
+                  <div className="booking__times">
+                    {slotTaken && (
+                      <p className="booking__notice" role="alert">
+                        That slot was just taken. Please choose another time.
+                      </p>
+                    )}
+                    {slots === 'loading' && <p role="status">Checking free times…</p>}
+                    {slots === 'error' && (
+                      <p role="alert">
+                        We couldn’t load the times.{' '}
+                        <button type="button" className="booking__link" onClick={retrySlots}>
+                          Try again
+                        </button>
+                      </p>
+                    )}
+                    {Array.isArray(slots) && slots.length === 0 && (
+                      <p role="status">
+                        No times left on this day.{' '}
+                        <button type="button" className="booking__link" onClick={() => goTo('date')}>
+                          Choose another date
+                        </button>
+                      </p>
+                    )}
+                    {Array.isArray(slots) && slots.length > 0 && (
+                      <div className={slots.length > 10 ? 'booking__slots booking__slots--dense' : 'booking__slots'}>
+                        {slots.map((slot) => (
+                          <button
+                            key={slot}
+                            type="button"
+                            className={slot === time ? 'booking__slot is-selected' : 'booking__slot'}
+                            aria-pressed={slot === time}
+                            onClick={() => setTime(slot)}
+                          >
+                            {formatTime(slot)} - {formatTime(slot, service?.minutes)}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               )}
 
               {step === 'info' && (
                 <div className="booking__info">
+                  <p className="booking__demo-warning">Demo: please don’t enter real details</p>
                   <p className="booking__label">
                     Your Information <span className="booking__required">*</span>
                   </p>
                   <input
                     className="booking__field booking__field--name"
                     placeholder="Name"
+                    maxLength={80}
                     value={info.name}
                     onChange={(e) => setInfo({ ...info, name: e.target.value })}
                     autoComplete="name"
@@ -355,6 +435,11 @@ export default function Book() {
                       </p>
                     )}
                   </div>
+                  {sendError && (
+                    <p className="booking__send-error" role="alert">
+                      Sorry, we couldn’t send your booking. Please try again.
+                    </p>
+                  )}
                 </div>
               )}
 
@@ -364,15 +449,15 @@ export default function Book() {
                     <circle cx="61" cy="75" r="61" fill="var(--color-taupe)" />
                     <polyline points="18,77 51,122 139,1" fill="none" stroke="#000" strokeWidth="4.5" strokeLinejoin="round" />
                   </svg>
-                  <h2 className="booking__done-title">YOUR APPOINTMENT HAS BEEN BOOKED</h2>
+                  <h2 className="booking__done-title">BOOKING REQUEST RECEIVED</h2>
                   <p className="booking__done-text">
-                    {service?.name} on {date?.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}, {time?.split(' - ')[0]}.
+                    {service?.name} on {date?.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}, {time && formatTime(time)}.
                     <br />
                     {service?.minutes} min, £{service?.price}.
                     <br />
-                    Please arrive five minutes early. See you soon!
+                    The salon will check it and confirm your appointment.
                   </p>
-                  <p className="booking__demo-note">This is a demo site, so no real booking was made.</p>
+                  <p className="booking__demo-note">Demo site: this isn’t a real booking, and it’s deleted within a day.</p>
                 </div>
               )}
             </div>
@@ -387,7 +472,7 @@ export default function Book() {
                     {[
                       `${service.minutes} min`,
                       date?.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }),
-                      time?.split(' - ')[0],
+                      time && formatTime(time),
                     ]
                       .filter(Boolean)
                       .join(' · ')}
@@ -395,7 +480,7 @@ export default function Book() {
                 </div>
               )}
               {step !== 'service' && step !== 'done' && (
-                <button type="button" className="booking__btn booking__btn--back" onClick={back}>
+                <button type="button" className="booking__btn booking__btn--back" onClick={back} disabled={sending}>
                   Back
                 </button>
               )}
@@ -404,8 +489,8 @@ export default function Book() {
                   Finish
                 </button>
               ) : (
-                <button type="button" className="booking__btn" onClick={next} disabled={!canContinue}>
-                  {step === 'info' ? 'Confirm booking' : 'Continue'}
+                <button type="button" className="booking__btn" onClick={next} disabled={!canContinue || sending} aria-busy={sending}>
+                  {sending ? 'Booking…' : step === 'info' ? 'Confirm booking' : 'Continue'}
                 </button>
               )}
             </div>
